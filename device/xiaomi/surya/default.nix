@@ -1,0 +1,113 @@
+{
+  pkgs,
+  lib,
+  config,
+  modulesPath,
+  inputs,
+  ...
+}:
+{
+  imports = [
+    "${modulesPath}/image/repart.nix"
+  ];
+
+  boot = {
+    kernelPackages =
+      pkgs.linuxPackagesFor
+        inputs.self.packages.${pkgs.buildPlatform.system}.linux-sm7150;
+    loader.grub.enable = false;
+    loader.generic-extlinux-compatible.enable = true;
+    loader.systemd-boot.installDeviceTree = true;
+    initrd.systemd.enable = true;
+    initrd.systemd.root = "gpt-auto";
+    initrd.supportedFilesystems.ext4 = true;
+  };
+
+  fileSystems = {
+    "/" = {
+      device = "/dev/disk/by-label/nixos";
+      fsType = "ext4";
+    };
+    "/boot" = {
+      device = "/dev/disk/by-label/ESP";
+      fsType = "vfat";
+    };
+  };
+
+  hardware.deviceTree.name = "qcom/sm7150-xiaomi-surya-huaxing.dtb";
+  hardware.deviceTree.enable = true;
+
+  image.repart = {
+    name = "image";
+    sectorSize = 4096;
+    split = true;
+    partitions = {
+      "esp" = {
+        contents = {
+          "/EFI/BOOT/BOOT${pkgs.stdenv.hostPlatform.efiArch}.EFI".source =
+            "${pkgs.systemd}/lib/systemd/boot/efi/systemd-boot${pkgs.stdenv.hostPlatform.efiArch}.efi";
+          "/EFI/Linux/${config.system.boot.loader.ukiFile}".source =
+            "${config.system.build.uki}/${config.system.boot.loader.ukiFile}";
+          "/loader/loader.conf".source = pkgs.writeText "loader.conf" ''
+            console-mode keep
+            default nixos-*
+            editor true
+            timeout 5
+          '';
+        };
+        repartConfig = {
+          Type = "esp";
+          Format = "vfat";
+          Label = "ESP";
+          GrowFileSystem = true;
+          SplitName = "boot";
+          SizeMaxBytes = "256M";
+          SizeMinBytes = "256M";
+        };
+      };
+      "root" = {
+        storePaths = [ config.system.build.toplevel ];
+        repartConfig = {
+          Type = "root";
+          Format = "ext4";
+          Label = "nixos";
+          GrowFileSystem = true;
+          Minimize = "guess";
+          SplitName = "root";
+        };
+      };
+    };
+  };
+
+  hardware.enableRedistributableFirmware = true;
+
+  system.stateVersion = "25.11";
+
+  users = {
+    mutableUsers = false;
+    users.david = {
+      isNormalUser = true;
+      description = "David";
+      extraGroups = [
+        "wheel"
+      ]
+      ++ lib.optionals config.networking.networkmanager.enable [ "networkmanager" ]
+      ++ lib.optionals config.programs.wireshark.enable [ "wireshark" ]
+      ++ lib.optionals config.virtualisation.libvirtd.enable [ "libvirt" ]
+      ++ lib.optionals config.virtualisation.podman.enable [ "podman" ];
+      hashedPassword = "$y$j9T$Vyl/S7WwS5kV2If.X5BVU.$sXoj15hOJy4n5ByRmNKaT2JsUiithBsZVWLqpiZy9uD";
+      openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP+HHP+nC6vrDwqEbTgiNhFnaqD3WEBgZMq7FUPWV0Ls david-w.eu" ];
+    };
+    users.root = {
+      openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP+HHP+nC6vrDwqEbTgiNhFnaqD3WEBgZMq7FUPWV0Ls david-w.eu" ];
+    };
+  };
+
+  environment.systemPackages = with pkgs; [ fastfetch ];
+
+  nixpkgs.overlays = [
+    (final: super: {
+      makeModulesClosure = x: super.makeModulesClosure (x // { allowMissing = true; });
+    })
+  ];
+}
