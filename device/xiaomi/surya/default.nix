@@ -97,10 +97,14 @@
       ++ lib.optionals config.virtualisation.libvirtd.enable [ "libvirt" ]
       ++ lib.optionals config.virtualisation.podman.enable [ "podman" ];
       hashedPassword = "$y$j9T$Vyl/S7WwS5kV2If.X5BVU.$sXoj15hOJy4n5ByRmNKaT2JsUiithBsZVWLqpiZy9uD";
-      openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP+HHP+nC6vrDwqEbTgiNhFnaqD3WEBgZMq7FUPWV0Ls david-w.eu" ];
+      openssh.authorizedKeys.keys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP+HHP+nC6vrDwqEbTgiNhFnaqD3WEBgZMq7FUPWV0Ls david-w.eu"
+      ];
     };
     users.root = {
-      openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP+HHP+nC6vrDwqEbTgiNhFnaqD3WEBgZMq7FUPWV0Ls david-w.eu" ];
+      openssh.authorizedKeys.keys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP+HHP+nC6vrDwqEbTgiNhFnaqD3WEBgZMq7FUPWV0Ls david-w.eu"
+      ];
     };
   };
 

@@ -18,7 +18,9 @@
       packages = forAllSystems (system: {
         linux-sm7150 = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/linux-sm7150.nix { };
         u-boot-sm7150 = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/u-boot-sm7150.nix { };
-        firmware-xiaomi-surya = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/firmware/xiaomi/surya/package.nix { };
+        firmware-xiaomi-surya =
+          nixpkgs.legacyPackages.${system}.callPackage ./pkgs/firmware/xiaomi/surya/package.nix
+            { };
       });
 
       nixosConfigurations.sm7150 = nixpkgs.lib.nixosSystem {
