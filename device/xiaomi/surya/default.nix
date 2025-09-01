@@ -3,7 +3,6 @@
   lib,
   config,
   modulesPath,
-  inputs,
   ...
 }:
 {
@@ -12,9 +11,7 @@
   ];
 
   boot = {
-    kernelPackages =
-      pkgs.linuxPackagesFor
-        inputs.self.packages.${pkgs.buildPlatform.system}.linux-sm7150;
+    kernelPackages = pkgs.linuxPackagesFor (pkgs.callPackage ../../../pkgs/linux-sm7150.nix { });
     loader.grub.enable = false;
     loader.generic-extlinux-compatible.enable = true;
     loader.systemd-boot.installDeviceTree = true;
@@ -36,7 +33,7 @@
 
   hardware.deviceTree.name = "qcom/sm7150-xiaomi-surya-huaxing.dtb";
   hardware.deviceTree.enable = true;
-  hardware.firmware = [ inputs.self.packages.${pkgs.buildPlatform.system}.firmware-xiaomi-surya ];
+  hardware.firmware = [ (pkgs.callPackage ../../../pkgs/xiaomi/surya/firmware.nix { }) ];
 
   image.repart = {
     name = "image";
