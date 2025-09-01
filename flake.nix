@@ -21,6 +21,14 @@
         firmware-xiaomi-surya = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/firmware/xiaomi/surya/package.nix { };
       });
 
+      nixosConfigurations.sm7150 = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
+        system = "aarch64-linux";
+        modules = [
+          ./device/xiaomi/surya
+        ];
+      };
+
       nixosConfigurations.sm7150-cross = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
         modules = [
