@@ -36,6 +36,7 @@
 
   hardware.deviceTree.name = "qcom/sm7150-xiaomi-surya-huaxing.dtb";
   hardware.deviceTree.enable = true;
+  hardware.firmware = [ inputs.self.packages.${pkgs.buildPlatform.system}.firmware-xiaomi-surya ];
 
   image.repart = {
     name = "image";
