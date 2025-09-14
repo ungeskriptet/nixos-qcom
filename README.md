@@ -1,7 +1,7 @@
-# nixos-sm7150
+# nixos-qcom
 Build on aarch64-linux or x86_64-linux host:
 ```
-$ nix build git+https://codeberg.org/ungeskriptet/nixos-sm7150#xiaomi-surya
+$ nix build git+https://codeberg.org/ungeskriptet/nixos-qcom#xiaomi-surya
 ```
 
 ## See also
