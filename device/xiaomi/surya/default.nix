@@ -18,6 +18,10 @@
     initrd.systemd.enable = true;
     initrd.systemd.root = "gpt-auto";
     initrd.supportedFilesystems.ext4 = true;
+    kernelParams = [
+      "loglevel=7"
+      "systemd.show_status=false"
+    ];
   };
 
   fileSystems = {
