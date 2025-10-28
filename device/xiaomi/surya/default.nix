@@ -8,9 +8,11 @@
 {
   imports = [
     "${modulesPath}/image/repart.nix"
+    ../../../modules/usb-tethering
   ];
 
   boot = {
+    consoleLogLevel = 7;
     kernelPackages = pkgs.linuxPackagesFor (pkgs.callPackage ../../../pkgs/linux-sm7150.nix { });
     loader.grub.enable = false;
     loader.generic-extlinux-compatible.enable = true;
@@ -19,8 +21,8 @@
     initrd.systemd.root = "gpt-auto";
     initrd.supportedFilesystems.ext4 = true;
     kernelParams = [
-      "loglevel=7"
-      "systemd.show_status=false"
+      "systemd.show_status=true"
+      "console=tty0"
     ];
   };
 
@@ -107,6 +109,12 @@
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP+HHP+nC6vrDwqEbTgiNhFnaqD3WEBgZMq7FUPWV0Ls david-w.eu"
       ];
     };
+  };
+
+  networking.firewall.enable = false;
+
+  services.openssh = {
+    enable = true;
   };
 
   environment.systemPackages = with pkgs; [ fastfetch ];
