@@ -20,8 +20,8 @@ buildPkgs.buildUBoot {
   src = fetchFromGitHub {
     owner = "sm7150-mainline";
     repo = "u-boot";
-    rev = "e9a42fd865feb3faad3057e4f3e3b88c29650ded";
-    hash = "sha256-Dz5SDAaoOg7xKghYAD8RAeb0RZcXAnzPueUSlacf97A=";
+    rev = "8afbec46c093bba68eecf56888fdd806c1b17ca3";
+    hash = "sha256-BRGW45CJ/zOo03VCPzCBbeVtlsETCjU81nYfSpexJ7A=";
   };
 
   nativeBuildInputs = [
