@@ -16,6 +16,7 @@
     in
     {
       packages = forAllSystems (system: {
+        hexagonrpcd = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/hexagonrpcd.nix { };
         qrtr = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/qrtr.nix { };
         reboot-mode = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/reboot-mode.nix { };
         rmtfs = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/rmtfs.nix { };
