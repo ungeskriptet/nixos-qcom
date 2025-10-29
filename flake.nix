@@ -19,6 +19,7 @@
         qrtr = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/qrtr.nix { };
         reboot-mode = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/reboot-mode.nix { };
         rmtfs = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/rmtfs.nix { };
+        tqftpserv = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/tqftpserv.nix { };
         xiaomi-surya = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/xiaomi/surya {
           inherit (inputs.self) nixosConfigurations;
         };
