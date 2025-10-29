@@ -109,7 +109,7 @@ in
       ++ lib.optionals config.programs.wireshark.enable [ "wireshark" ]
       ++ lib.optionals config.virtualisation.libvirtd.enable [ "libvirt" ]
       ++ lib.optionals config.virtualisation.podman.enable [ "podman" ];
-      hashedPassword = "$y$j9T$Vyl/S7WwS5kV2If.X5BVU.$sXoj15hOJy4n5ByRmNKaT2JsUiithBsZVWLqpiZy9uD";
+      password = "147147";
       openssh.authorizedKeys.keys = [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP+HHP+nC6vrDwqEbTgiNhFnaqD3WEBgZMq7FUPWV0Ls david-w.eu"
       ];
@@ -130,6 +130,8 @@ in
     openssh.enable = true;
     hexagonrpcd.firmwareDir = "${firmware}/usr/share/qcom/sm7150/Xiaomi/surya";
   };
+
+  security.sudo.wheelNeedsPassword = false;
 
   programs = {
     htop.enable = true;
