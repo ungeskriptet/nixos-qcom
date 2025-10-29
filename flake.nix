@@ -16,6 +16,7 @@
     in
     {
       packages = forAllSystems (system: {
+        qrtr = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/qrtr.nix { };
         reboot-mode = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/reboot-mode.nix { };
         xiaomi-surya = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/xiaomi/surya {
           inherit (inputs.self) nixosConfigurations;
