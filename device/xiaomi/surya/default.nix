@@ -147,4 +147,11 @@ in
       makeModulesClosure = x: super.makeModulesClosure (x // { allowMissing = true; });
     })
   ];
+
+  nix = {
+    settings.experimental-features = [
+      "flakes"
+      "nix-command"
+    ];
+  };
 }
