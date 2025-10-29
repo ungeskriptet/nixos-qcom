@@ -134,7 +134,20 @@ in
   security.sudo.wheelNeedsPassword = false;
 
   programs = {
+    git.enable = true;
     htop.enable = true;
+    neovim = {
+      enable = true;
+      defaultEditor = true;
+      viAlias = true;
+      vimAlias = true;
+    };
+    tmux = {
+      enable = true;
+      extraConfig = ''
+        set -g mouse on
+      '';
+    };
   };
 
   environment.systemPackages = with pkgs; [
