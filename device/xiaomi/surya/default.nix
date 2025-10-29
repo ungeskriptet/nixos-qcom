@@ -21,9 +21,13 @@ in
   boot = {
     consoleLogLevel = 7;
     kernelPackages = pkgs.linuxPackagesFor (pkgs.callPackage ../../../pkgs/linux-sm7150.nix { });
-    loader.grub.enable = false;
-    loader.generic-extlinux-compatible.enable = true;
-    loader.systemd-boot.installDeviceTree = true;
+    loader = {
+      grub.enable = false;
+      systemd-boot = {
+        enable = true;
+        installDeviceTree = true;
+      };
+    };
     initrd.systemd.enable = true;
     initrd.systemd.root = "gpt-auto";
     initrd.supportedFilesystems.ext4 = true;
