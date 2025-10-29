@@ -124,6 +124,10 @@ in
     enable = true;
   };
 
+  programs = {
+    htop.enable = true;
+  };
+
   environment.systemPackages = with pkgs; [
     fastfetch
     selfPkgs.reboot-mode
