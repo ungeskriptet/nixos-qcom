@@ -3,8 +3,12 @@
   lib,
   config,
   modulesPath,
+  inputs,
   ...
 }:
+let
+  selfPkgs = inputs.self.packages.${pkgs.system};
+in
 {
   imports = [
     "${modulesPath}/image/repart.nix"
@@ -120,7 +124,10 @@
     enable = true;
   };
 
-  environment.systemPackages = with pkgs; [ fastfetch ];
+  environment.systemPackages = with pkgs; [
+    fastfetch
+    selfPkgs.reboot-mode
+  ];
 
   nixpkgs.overlays = [
     (final: super: {
