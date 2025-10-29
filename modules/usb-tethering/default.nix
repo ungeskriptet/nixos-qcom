@@ -8,6 +8,10 @@
   systemd.services.usb-tethering = {
     description = "USB Tethering";
     wantedBy = [ "multi-user.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
     environment = {
       deviceinfo_manufacturer = "Qualcomm";
       deviceinfo_name = "NixOS";
