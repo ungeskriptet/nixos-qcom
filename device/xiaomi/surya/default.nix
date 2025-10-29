@@ -111,7 +111,10 @@
     };
   };
 
-  networking.firewall.enable = false;
+  networking = {
+    firewall.enable = false;
+    networkmanager.enable = true;
+  };
 
   services.openssh = {
     enable = true;
