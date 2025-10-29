@@ -7,11 +7,14 @@
   ...
 }:
 let
+  firmware = pkgs.callPackage ../../../pkgs/xiaomi/surya/firmware.nix { };
   selfPkgs = inputs.self.packages.${pkgs.system};
 in
 {
   imports = [
     "${modulesPath}/image/repart.nix"
+    ../../../modules/hexagonrpcd.nix
+    ../../../modules/qcom-services.nix
     ../../../modules/usb-tethering
   ];
 
@@ -41,9 +44,12 @@ in
     };
   };
 
-  hardware.deviceTree.name = "qcom/sm7150-xiaomi-surya-huaxing.dtb";
-  hardware.deviceTree.enable = true;
-  hardware.firmware = [ (pkgs.callPackage ../../../pkgs/xiaomi/surya/firmware.nix { }) ];
+  hardware = {
+    deviceTree.enable = true;
+    deviceTree.name = "qcom/sm7150-xiaomi-surya-huaxing.dtb";
+    sensor.iio.enable = true;
+    firmware = [ firmware ];
+  };
 
   image.repart = {
     name = "image";
@@ -120,8 +126,9 @@ in
     networkmanager.enable = true;
   };
 
-  services.openssh = {
-    enable = true;
+  services = {
+    openssh.enable = true;
+    hexagonrpcd.firmwareDir = "${firmware}/usr/share/qcom/sm7150/Xiaomi/surya";
   };
 
   programs = {
