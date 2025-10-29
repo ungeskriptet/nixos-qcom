@@ -21,10 +21,8 @@
         CONFIGFS=/sys/kernel/config/usb_gadget/
 
         if ! [ -e "$CONFIGFS" ]; then
-          echo "  $CONFIGFS does not exist, skipping configfs usb gadget"
+          echo "$CONFIGFS does not exist, skipping configfs usb gadget"
           return
-        else
-          echo "$CONFIGFS is here"
         fi
 
         usb_idVendor="''${deviceinfo_usb_idVendor:-0x18D1}"   # default: Google Inc.
@@ -32,19 +30,18 @@
         usb_serialnumber="''${deviceinfo_usb_serialnumber:-NixOS}"
         usb_rndis_function="''${deviceinfo_usb_rndis_function:-ncm.usb0}"
 
-        echo "  Setting up an USB gadget through configfs"
-        mkdir $CONFIGFS/g1 || echo "  Couldn't create $CONFIGFS/g1"
+        mkdir $CONFIGFS/g1 || echo "Couldn't create $CONFIGFS/g1"
         echo "$usb_idVendor"  > "$CONFIGFS/g1/idVendor"
         echo "$usb_idProduct" > "$CONFIGFS/g1/idProduct"
 
-        mkdir $CONFIGFS/g1/strings/0x409 || echo "  Couldn't create $CONFIGFS/g1/strings/0x409"
+        mkdir $CONFIGFS/g1/strings/0x409 || echo "Couldn't create $CONFIGFS/g1/strings/0x409"
 
         echo "$deviceinfo_manufacturer" > "$CONFIGFS/g1/strings/0x409/manufacturer"
         echo "$usb_serialnumber"        > "$CONFIGFS/g1/strings/0x409/serialnumber"
         echo "$deviceinfo_name"         > "$CONFIGFS/g1/strings/0x409/product"
 
         mkdir $CONFIGFS/g1/functions/"$usb_rndis_function" \
-                || echo "  Couldn't create $CONFIGFS/g1/functions/$usb_rndis_function"
+                || echo "Couldn't create $CONFIGFS/g1/functions/$usb_rndis_function"
         if [ -f $CONFIGFS/g1/functions/"$usb_rndis_function"/class ]; then
                 echo EF > $CONFIGFS/g1/functions/"$usb_rndis_function"/class
                 echo 04 > $CONFIGFS/g1/functions/"$usb_rndis_function"/subclass
@@ -52,24 +49,24 @@
         fi || echo "$CONFIGFS/g1/functions/$usb_rndis_function/class not found"
 
         mkdir $CONFIGFS/g1/configs/c.1 \
-                || echo "  Couldn't create $CONFIGFS/g1/configs/c.1"
+                || echo "Couldn't create $CONFIGFS/g1/configs/c.1"
         mkdir $CONFIGFS/g1/configs/c.1/strings/0x409 \
-                || echo "  Couldn't create $CONFIGFS/g1/configs/c.1/strings/0x409"
+                || echo "Couldn't create $CONFIGFS/g1/configs/c.1/strings/0x409"
         echo "rndis" > $CONFIGFS/g1/configs/c.1/strings/0x409/configuration \
-                || echo "  Couldn't write configration name"
+                || echo "Couldn't write configration name"
 
         ln -s $CONFIGFS/g1/functions/"$usb_rndis_function" $CONFIGFS/g1/configs/c.1 \
-                || echo "  Couldn't symlink $usb_rndis_function"
+                || echo "Couldn't symlink $usb_rndis_function"
 
         if [ -z "$(ls /sys/class/udc)" ]; then
-                echo "  No USB Device Controller available"
+                echo "No USB Device Controller available"
                 return
         fi
 
         if [ "$(wc -w <$CONFIGFS/g1/UDC)" -gt 0 ]; then
-                echo "" > "$CONFIGFS"/g1/UDC || echo "  Couldn't write to clear UDC"
+                echo "" > "$CONFIGFS"/g1/UDC || echo "Couldn't write to clear UDC"
         fi
-        echo "$(ls /sys/class/udc | head -1)" > "$CONFIGFS"/g1/UDC || echo "  Couldn't write new UDC"
+        echo "$(ls /sys/class/udc | head -1)" > "$CONFIGFS"/g1/UDC || echo "Couldn't write new UDC"
       }
 
       setup_usb_network_configfs
