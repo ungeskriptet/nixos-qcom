@@ -170,7 +170,7 @@ in
 
   environment.systemPackages = with pkgs; [
     fastfetch
-    firefox
+    firefox-mobile
     gnome-console
     selfPkgs.reboot-mode
   ];
