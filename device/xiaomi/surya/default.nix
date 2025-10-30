@@ -139,6 +139,11 @@ in
   services = {
     openssh.enable = true;
     hexagonrpcd.firmwareDir = "${firmware}/usr/share/qcom/sm7150/Xiaomi/surya";
+    xserver.desktopManager.phosh = {
+      enable = true;
+      user = "david";
+      group = "users";
+    };
   };
 
   security.sudo.wheelNeedsPassword = false;
