@@ -18,6 +18,12 @@ in
     ../../../modules/usb-tethering.nix
   ];
 
+  # FIXME: Get systemd-boot installed without
+  # settings this variable globally
+  environment.variables = {
+    SYSTEMD_RELAX_ESP_CHECKS = "1";
+  };
+
   boot = {
     consoleLogLevel = 7;
     kernelPackages = pkgs.linuxPackagesFor (pkgs.callPackage ../../../pkgs/linux-sm7150.nix { });
