@@ -15,7 +15,7 @@ in
     "${modulesPath}/image/repart.nix"
     ../../../modules/hexagonrpcd.nix
     ../../../modules/qcom-services.nix
-    ../../../modules/usb-tethering
+    ../../../modules/usb-tethering.nix
   ];
 
   boot = {
