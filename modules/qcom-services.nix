@@ -5,7 +5,6 @@ in
 {
   systemd = {
     packages = [
-      selfPkgs.qrtr
       selfPkgs.rmtfs
       selfPkgs.tqftpserv
     ];
