@@ -143,6 +143,9 @@ in
       enable = true;
       user = "david";
       group = "users";
+      phocConfig = {
+        outputs.DSI-1.scale = 3;
+      };
     };
   };
 
