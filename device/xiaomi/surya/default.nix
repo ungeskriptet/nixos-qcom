@@ -167,6 +167,8 @@ in
 
   environment.systemPackages = with pkgs; [
     fastfetch
+    firefox
+    gnome-console
     selfPkgs.reboot-mode
   ];
 
