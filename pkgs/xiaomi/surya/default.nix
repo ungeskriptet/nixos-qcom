@@ -1,35 +1,23 @@
 {
   stdenvNoCC,
-  callPackage,
   nixosConfigurations,
+  variant,
 }:
 let
+  buildPlatform = stdenvNoCC.system;
   nixosConfig =
-    if stdenvNoCC.system == "aarch64-linux" then
-      nixosConfigurations.sm7150.config.system.build.image
+    if buildPlatform == "aarch64-linux" then
+      nixosConfigurations."xiaomi-surya-${variant}-minimal".config.system.build.sdImage
+    else if buildPlatform == "x86_64-linux" then
+      nixosConfigurations."xiaomi-surya-minimal-${variant}-cross".config.system.build.sdImage
     else
-      nixosConfigurations.sm7150-cross.config.system.build.image;
+      throw "Building on ${buildPlatform} is not supported yet. Please build on an aarch64-linux or x86_64-linux platform.";
 in
 stdenvNoCC.mkDerivation {
-  name = "xiaomi-surya";
+  name = "xiaomi-surya-${variant}";
 
-  dontUnpack = true;
-  dontPatch = true;
-  dontConfigure = true;
-  dontBuild = true;
-  dontFixup = true;
-
-  installPhase = ''
-    runHook preInstall
+  buildCommand = ''
     mkdir -p $out
-    cp ${
-      callPackage ../../u-boot-sm7150.nix { dtb = "qcom/sm7150-xiaomi-surya-huaxing"; }
-    }/u-boot.img $out/u-boot-huaxing.img
-    cp ${
-      callPackage ../../u-boot-sm7150.nix { dtb = "qcom/sm7150-xiaomi-surya-tianma"; }
-    }/u-boot.img $out/u-boot-tianma.img
-    cp ${nixosConfig}/image.boot.raw $out/nixos-boot.img
-    cp ${nixosConfig}/image.root.raw $out/nixos-root.img
-    runHook postInstall
+    cp -s ${nixosConfig}/* $out
   '';
 }

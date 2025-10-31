@@ -1,0 +1,134 @@
+{
+  lib,
+  config,
+  pkgs,
+  ...
+}:
+let
+  sshPubkey = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP+HHP+nC6vrDwqEbTgiNhFnaqD3WEBgZMq7FUPWV0Ls david-w.eu"
+  ];
+  firmware = pkgs.callPackage ../../../pkgs/xiaomi/surya/firmware.nix { };
+in
+{
+  imports = [
+    ../../../modules/hexagonrpcd.nix
+    ../../../modules/qcom-services.nix
+    ../../../modules/usb-tethering.nix
+    ./sdimage.nix
+  ];
+
+  # FIXME: Get systemd-boot installed without
+  # settings this variable globally
+  environment.variables = {
+    SYSTEMD_RELAX_ESP_CHECKS = "1";
+  };
+
+  boot = {
+    consoleLogLevel = 7;
+    kernelPackages = pkgs.linuxPackagesFor (pkgs.callPackage ../../../pkgs/linux-sm7150.nix { });
+    loader = {
+      grub.enable = false;
+      systemd-boot = {
+        enable = true;
+        installDeviceTree = true;
+      };
+    };
+    initrd = {
+      systemd = {
+        enable = true;
+        root = "gpt-auto";
+      };
+      supportedFilesystems.ext4 = true;
+    };
+    kernelParams = [
+      "systemd.show_status=true"
+      "console=tty0"
+    ];
+    postBootCommands = ''
+      # On the first boot do some maintenance tasks
+      if [ -f /nix-path-registration ]; then
+        set -euo pipefail
+        set -x
+
+        ${pkgs.parted}/bin/partprobe
+        ${pkgs.e2fsprogs}/bin/resize2fs /dev/disk/by-label/NIXOS_ROOT
+
+        # Register the contents of the initial Nix store
+        ${config.nix.package.out}/bin/nix-store --load-db < /nix-path-registration
+
+        # nixos-rebuild also requires a "system" profile and an /etc/NIXOS tag.
+        touch /etc/NIXOS
+        ${config.nix.package.out}/bin/nix-env -p /nix/var/nix/profiles/system --set /run/current-system
+
+        # Prevents this from running on later boots.
+        rm -f /nix-path-registration
+      fi
+    '';
+  };
+
+  users = {
+    mutableUsers = false;
+    users = {
+      user = {
+        isNormalUser = true;
+        description = "User";
+        extraGroups = [
+          "wheel"
+        ]
+        ++ lib.optionals config.networking.networkmanager.enable [ "networkmanager" ];
+        password = "147147";
+        openssh.authorizedKeys.keys = sshPubkey;
+      };
+      root = {
+        openssh.authorizedKeys.keys = sshPubkey;
+      };
+    };
+  };
+
+  networking = {
+    useNetworkd = lib.mkDefault true;
+    useDHCP = lib.mkDefault false;
+    firewall.enable = lib.mkDefault false;
+    networkmanager.enable = lib.mkDefault true;
+  };
+
+  services = {
+    openssh.enable = true;
+    hexagonrpcd.firmwareDir = "${firmware}/usr/share/qcom/sm7150/Xiaomi/surya";
+  };
+
+  security.sudo.wheelNeedsPassword = false;
+
+  hardware = {
+    enableRedistributableFirmware = true;
+    firmware = [ firmware ];
+    deviceTree.enable = true;
+  };
+
+  fileSystems = {
+    "/" = {
+      device = "/dev/disk/by-label/NIXOS_ROOT";
+      fsType = "ext4";
+    };
+    "/boot" = {
+      device = "/dev/disk/by-label/ESP";
+      fsType = "vfat";
+    };
+  };
+
+  nixpkgs.overlays = [
+    (final: super: {
+      makeModulesClosure = x: super.makeModulesClosure (x // { allowMissing = true; });
+    })
+  ];
+
+  nix = {
+    settings.experimental-features = [
+      "flakes"
+      "nix-command"
+    ];
+  };
+
+  system.stateVersion = "25.11";
+}

@@ -10,12 +10,7 @@ stdenvNoCC.mkDerivation {
     hash = "sha256-6sofNcUQXRF8AagIOaJsPqXo0m1LivNXh8eVV1DCQXQ=";
   };
 
-  dontBuild = true;
-  dontFixup = true;
-
-  installPhase = ''
-    runHook preInstall
+  buildCommand = ''
     cp -r $src $out
-    runHook postInstall
   '';
 }
