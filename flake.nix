@@ -17,11 +17,7 @@
     {
       packages = forAllSystems (system: {
         # Regular packges
-        hexagonrpcd = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/hexagonrpcd.nix { };
-        qrtr = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/qrtr.nix { };
         reboot-mode = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/reboot-mode.nix { };
-        rmtfs = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/rmtfs.nix { };
-        tqftpserv = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/tqftpserv.nix { };
         # Devices
         xiaomi-surya-huaxing = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/xiaomi/surya {
           inherit (inputs.self) nixosConfigurations;

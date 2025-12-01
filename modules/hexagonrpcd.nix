@@ -2,12 +2,11 @@
   lib,
   config,
   pkgs,
-  inputs,
   ...
 }:
 let
   cfg = config.services.hexagonrpcd;
-  hexagonrpcd = lib.getExe inputs.self.packages.${pkgs.system}.hexagonrpcd;
+  hexagonrpcd = lib.getExe pkgs.hexagonrpc;
   description = "Daemon to support Qualcomm Hexagon";
 in
 {

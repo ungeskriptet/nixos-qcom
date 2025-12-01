@@ -1,12 +1,9 @@
-{ pkgs, inputs, ... }:
-let
-  selfPkgs = inputs.self.packages.${pkgs.system};
-in
+{ pkgs, ... }:
 {
   systemd = {
-    packages = [
-      selfPkgs.rmtfs
-      selfPkgs.tqftpserv
+    packages = with pkgs; [
+      rmtfs
+      tqftpserv
     ];
 
     services = {
