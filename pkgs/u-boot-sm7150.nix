@@ -2,7 +2,7 @@
   lib,
   pkgs,
   pkgsCross,
-  fetchFromGitHub,
+  fetchFromGitLab,
   android-tools,
   bison,
   flex,
@@ -15,13 +15,14 @@ let
   buildPkgs = if pkgs.stdenv.system == "aarch64-linux" then pkgs else pkgsCross.aarch64-multiplatform;
 in
 buildPkgs.buildUBoot {
-  version = "2025.10-rc2-unstable-2025-08-24";
+  version = "2026.01";
 
-  src = fetchFromGitHub {
-    owner = "sm7150-mainline";
+  src = fetchFromGitLab {
+    domain = "gitlab.postmarketos.org";
+    owner = "tauchgang";
     repo = "u-boot";
-    rev = "8afbec46c093bba68eecf56888fdd806c1b17ca3";
-    hash = "sha256-BRGW45CJ/zOo03VCPzCBbeVtlsETCjU81nYfSpexJ7A=";
+    rev = "release/v2026.01";
+    hash = "sha256-7I2B9hU1uexJxmJOivn1TY3bK9iOOw0KtN4bsI3+4Sw=";
   };
 
   nativeBuildInputs = [
