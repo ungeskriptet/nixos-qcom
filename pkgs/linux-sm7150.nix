@@ -6,8 +6,8 @@
   ...
 }@args:
 let
-  version = "6.17.0_rc7";
-  modDirVersion = "6.17.0-rc7-sm7150";
+  version = "6.18.0";
+  modDirVersion = "6.18.0-sm7150";
 
   buildPkgs = if pkgs.stdenv.system == "aarch64-linux" then pkgs else pkgsCross.aarch64-multiplatform;
 in
@@ -21,7 +21,7 @@ buildPkgs.buildLinux (
       owner = "sm7150-mainline";
       repo = "linux";
       tag = "v${version}";
-      hash = "sha256-2vnVF+M3w8z/eHMOavMAaJZf6Aqpka/NM89uARYz5lY=";
+      hash = "sha256-3D3btHX/O9S+bVihW4TvWfZEdrVLLrxnHqf2aVU2ooc=";
     };
 
     autoModules = false;
