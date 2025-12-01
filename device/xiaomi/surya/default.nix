@@ -35,7 +35,9 @@ in
     fractal
     gnome-console
     gnome-text-editor
+    mepo
     nautilus
+    phosh-mobile-settings
     polari
     ripgrep
     selfPkgs.reboot-mode
