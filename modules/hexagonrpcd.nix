@@ -6,7 +6,7 @@
 }:
 let
   cfg = config.services.hexagonrpcd;
-  hexagonrpcd = lib.getExe pkgs.hexagonrpc;
+  hexagonrpcd = "${pkgs.hexagonrpc}/bin/hexagonrpcd";
   description = "Daemon to support Qualcomm Hexagon";
 in
 {
