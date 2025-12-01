@@ -29,15 +29,28 @@ in
   };
 
   environment.systemPackages = with pkgs; [
+    bitwarden-desktop
     fastfetch
     firefox-mobile
+    fractal
     gnome-console
+    gnome-text-editor
+    nautilus
+    polari
+    ripgrep
     selfPkgs.reboot-mode
+    superTuxKart
+    telegram-desktop
   ];
 
   networking = {
     firewall.enable = false;
-    networkmanager.enable = true;
+    networkmanager = {
+      enable = true;
+      plugins = with pkgs; [
+        networkmanager-vpnc
+      ];
+    };
   };
 
   services = {
