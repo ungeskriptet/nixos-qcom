@@ -35,12 +35,15 @@ in
     fractal
     gnome-console
     gnome-text-editor
+    loupe
     mepo
     nautilus
+    papers
     phosh-mobile-settings
     polari
     ripgrep
     selfPkgs.reboot-mode
+    showtime
     superTuxKart
     telegram-desktop
   ];
