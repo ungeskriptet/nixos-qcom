@@ -18,6 +18,7 @@
       packages = forAllSystems (system: {
         # Regular packges
         reboot-mode = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/reboot-mode.nix { };
+        swclock-offset = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/swclock-offset.nix { };
         # Devices
         xiaomi-surya-huaxing = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/xiaomi/surya {
           inherit (inputs.self) nixosConfigurations;

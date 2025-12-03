@@ -24,11 +24,16 @@ in
     packages = with pkgs; [
       rmtfs-fixed
       tqftpserv-fixed
+      inputs.self.packages.${pkgs.system}.swclock-offset
     ];
 
     services = {
       rmtfs.wantedBy = [ "multi-user.target" ];
       tqftpserv.wantedBy = [ "multi-user.target" ];
+    };
+
+    targets = {
+      swclock-offset.wantedBy = [ "multi-user.target" ];
     };
   };
 }
