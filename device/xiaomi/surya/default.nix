@@ -43,6 +43,7 @@ in
     polari
     ripgrep
     selfPkgs.reboot-mode
+    selfPkgs.stevia
     showtime
     superTuxKart
     telegram-desktop
