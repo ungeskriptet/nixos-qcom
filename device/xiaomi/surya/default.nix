@@ -34,9 +34,9 @@ in
     firefox-mobile
     fractal
     gnome-console
+    gnome-maps
     gnome-text-editor
     loupe
-    mepo
     nautilus
     papers
     phosh-mobile-settings
