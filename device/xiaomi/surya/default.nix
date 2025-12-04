@@ -30,6 +30,7 @@ in
 
   environment.systemPackages = with pkgs; [
     bitwarden-desktop
+    epiphany
     fastfetch
     firefox-mobile
     fractal
