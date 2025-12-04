@@ -33,6 +33,7 @@ in
     epiphany
     fastfetch
     firefox-mobile
+    flare-signal
     fractal
     gnome-console
     gnome-maps
