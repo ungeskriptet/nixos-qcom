@@ -91,6 +91,7 @@
           PoolOffset = 10;
           PoolSize = 100;
           EmitDNS = "no";
+          EmitRouter = "no";
         };
       };
     };
