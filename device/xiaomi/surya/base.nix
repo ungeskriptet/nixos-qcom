@@ -41,6 +41,9 @@ in
       };
       supportedFilesystems.ext4 = true;
     };
+    kernelModules = [
+      "libcomposite"
+    ];
     kernelParams = [
       "systemd.show_status=true"
       "console=tty0"
