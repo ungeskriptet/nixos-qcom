@@ -22,7 +22,7 @@ buildPkgs.buildUBoot {
     owner = "tauchgang";
     repo = "u-boot";
     rev = "release/v2026.01";
-    hash = "sha256-+IkHs7wG6lNDtwIV0YA/vR/c8YC1bJFoh8j0+Dw0vOo=";
+    hash = "sha256-XOR1gbTR9sf/xlewnXq5PplFNdYhqB6lAYTv2Sw+5c4=";
   };
 
   nativeBuildInputs = [
