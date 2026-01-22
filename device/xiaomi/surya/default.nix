@@ -45,8 +45,8 @@ in
     polari
     ripgrep
     selfPkgs.reboot-mode
-    selfPkgs.stevia
     showtime
+    stevia
     superTuxKart
     telegram-desktop
   ];
@@ -71,6 +71,8 @@ in
       };
     };
   };
+
+  i18n.inputMethod.enable = false;
 
   hardware.sensor.iio.enable = true;
 
