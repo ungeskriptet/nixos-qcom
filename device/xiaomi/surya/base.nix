@@ -13,8 +13,10 @@ in
 {
   imports = [
     ../../../modules/hexagonrpcd.nix
+    ../../../modules/overlays.nix
     ../../../modules/qcom-services.nix
     ../../../modules/usb-tethering.nix
+    ./repart.nix
     ./sdimage.nix
   ];
 
@@ -29,10 +31,40 @@ in
       };
     };
     initrd = {
-      systemd = {
-        enable = true;
-        root = "gpt-auto";
-      };
+      systemd =
+        let
+          grep = lib.getExe' pkgs.gnugrep "grep";
+          kpartx = lib.getExe' pkgs.multipath-tools "kpartx";
+          parted = lib.getExe' pkgs.parted "parted";
+        in
+        {
+          enable = true;
+          root = "gpt-auto";
+          storePaths = [
+            grep
+            kpartx
+            parted
+          ];
+          services.initrd-subpartitions = {
+            description = "Mount subpartitions";
+            requiredBy = [ "initrd.target" ];
+            before = [
+              "sysroot.mount"
+              "initrd-find-nixos-closure.service"
+            ];
+            serviceConfig = {
+              Type = "oneshot";
+              RemainAfterExit = true;
+            };
+            script = ''
+              ${parted} -s /dev/sda16 print free | \
+                tail -n2 | \
+                head -n1 | \
+                ${grep} -qi "free space" && ${parted} -f -s /dev/sda16 resizepart 2 100%
+              ${kpartx} -afs /dev/sda16
+            '';
+          };
+        };
       supportedFilesystems.ext4 = true;
     };
     kernelModules = [
@@ -120,12 +152,12 @@ in
     })
   ];
 
-  nix = {
-    settings.experimental-features = [
+  nix.settings = {
+    experimental-features = [
       "flakes"
       "nix-command"
     ];
+    trusted-users = [ "@wheel" ];
   };
-
   system.stateVersion = "25.11";
 }

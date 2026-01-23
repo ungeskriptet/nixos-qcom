@@ -1,6 +1,15 @@
 {
+  nixConfig = {
+    extra-substituters = [
+      "https://nixos-qcom.cachix.org"
+    ];
+    extra-trusted-public-keys = [
+      "nixos-qcom.cachix.org-1:2YwvANiYiG36uCx78uT+86BVyZNEwfSPI8McyI+n6W0="
+    ];
+  };
+
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
   };
 
   outputs =

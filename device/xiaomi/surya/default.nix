@@ -4,7 +4,7 @@
   ...
 }:
 let
-  selfPkgs = inputs.self.packages.${pkgs.system};
+  selfPkgs = inputs.self.packages.${pkgs.stdenv.hostPlatform.system};
 in
 {
   imports = [
