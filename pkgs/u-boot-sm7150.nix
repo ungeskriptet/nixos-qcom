@@ -2,7 +2,7 @@
   lib,
   pkgs,
   pkgsCross,
-  fetchFromGitLab,
+  fetchFromGitHub,
   android-tools,
   bison,
   flex,
@@ -14,15 +14,14 @@
 let
   buildPkgs = if pkgs.stdenv.system == "aarch64-linux" then pkgs else pkgsCross.aarch64-multiplatform;
 in
-buildPkgs.buildUBoot {
-  version = "2026.01";
+buildPkgs.buildUBoot rec {
+  version = "2025-12-02";
 
-  src = fetchFromGitLab {
-    domain = "gitlab.postmarketos.org";
-    owner = "tauchgang";
+  src = fetchFromGitHub {
+    owner = "sm7150-mainline";
     repo = "u-boot";
-    rev = "release/v2026.01";
-    hash = "sha256-XOR1gbTR9sf/xlewnXq5PplFNdYhqB6lAYTv2Sw+5c4=";
+    tag = version;
+    hash = "sha256-45eqrNtMx90Y1SPueJSY2I4ELbb+OjetSa41IO10Hn0=";
   };
 
   nativeBuildInputs = [
@@ -37,6 +36,7 @@ buildPkgs.buildUBoot {
   defconfig = lib.concatStringsSep " " [
     "qcom_defconfig"
     "qcom-phone.config"
+    "tauchgang.config"
   ];
 
   extraMakeFlags = [
