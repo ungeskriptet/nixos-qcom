@@ -24,7 +24,7 @@ in
     packages = with pkgs; [
       rmtfs-fixed
       tqftpserv-fixed
-      inputs.self.packages.${pkgs.system}.swclock-offset
+      inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.swclock-offset
     ];
 
     services = {
