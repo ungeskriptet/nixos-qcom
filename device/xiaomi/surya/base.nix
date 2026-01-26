@@ -127,6 +127,8 @@ in
     hexagonrpcd.firmwareDir = "${firmware}/usr/share/qcom/sm7150/Xiaomi/surya";
   };
 
+  programs.git.enable = true;
+
   security.sudo.wheelNeedsPassword = false;
 
   hardware = {
