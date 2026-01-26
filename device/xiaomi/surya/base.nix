@@ -28,6 +28,19 @@ in
       systemd-boot = {
         enable = true;
         installDeviceTree = true;
+        extraPreInstallCommands = ''
+          export PATH="${
+            lib.makeBinPath [
+              pkgs.systemd
+              pkgs.coreutils
+            ]
+          }:$PATH"
+          export SYSTEMD_RELAX_ESP_CHECKS=1
+          if [ -f /boot/EFI/Linux/nixos.efi ]; then
+            rm -rf /boot/*
+            bootctl --esp-path=/boot install
+          fi
+        '';
       };
     };
     initrd = {
@@ -80,7 +93,6 @@ in
         set -euo pipefail
         set -x
 
-        ${pkgs.parted}/bin/partprobe
         ${pkgs.e2fsprogs}/bin/resize2fs /dev/disk/by-label/NIXOS_ROOT
 
         # Register the contents of the initial Nix store
