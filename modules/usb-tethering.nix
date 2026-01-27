@@ -14,6 +14,7 @@
       serviceConfig = {
         Type = "oneshot";
         RemainAfterExit = true;
+        ExecStop = "${lib.getExe' pkgs.coreutils "rm"} -rf /sys/kernel/config/usb_gadget/g1";
       };
       environment = {
         deviceinfo_manufacturer = "Qualcomm";
@@ -25,7 +26,7 @@
       script = ''
         # Script taken from DanctNIX and postmarketOS
         setup_usb_network_configfs() {
-          CONFIGFS=/sys/kernel/config/usb_gadget/
+          CONFIGFS=/sys/kernel/config/usb_gadget
 
           if ! [ -e "$CONFIGFS" ]; then
             echo "$CONFIGFS does not exist, skipping configfs usb gadget"
