@@ -9,6 +9,7 @@ in
 {
   imports = [
     ./base.nix
+    ../../../modules/ttyescape.nix
   ];
 
   programs = {
@@ -70,6 +71,7 @@ in
         workstation = true;
       };
     };
+    ttyescape.enable = true;
     xserver.desktopManager.phosh = {
       enable = true;
       user = "user";
