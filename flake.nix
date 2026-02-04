@@ -26,6 +26,7 @@
     {
       packages = forAllSystems (system: {
         # Regular packges
+        hkdm = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/hkdm.nix { };
         stevia = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/stevia.nix { };
         swclock-offset = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/swclock-offset.nix { };
         # Devices
