@@ -61,6 +61,15 @@ in
   };
 
   services = {
+    avahi = {
+      enable = true;
+      openFirewall = true;
+      publish = {
+        enable = true;
+        addresses = true;
+        workstation = true;
+      };
+    };
     xserver.desktopManager.phosh = {
       enable = true;
       user = "user";
