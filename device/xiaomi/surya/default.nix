@@ -44,7 +44,6 @@ in
     phosh-mobile-settings
     polari
     ripgrep
-    selfPkgs.reboot-mode
     showtime
     stevia
     superTuxKart

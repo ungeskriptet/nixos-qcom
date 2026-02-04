@@ -26,7 +26,6 @@
     {
       packages = forAllSystems (system: {
         # Regular packges
-        reboot-mode = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/reboot-mode.nix { };
         stevia = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/stevia.nix { };
         swclock-offset = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/swclock-offset.nix { };
         # Devices
