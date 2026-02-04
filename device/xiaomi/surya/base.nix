@@ -52,6 +52,7 @@ in
         in
         {
           enable = true;
+          emergencyAccess = true;
           root = "gpt-auto";
           storePaths = [
             grep
@@ -135,6 +136,10 @@ in
   };
 
   services = {
+    logind.settings.Login = {
+      HandlePowerKey = "ignore";
+      HandlePowerKeyLongPress = "poweroff";
+    };
     openssh.enable = true;
     hexagonrpcd.firmwareDir = "${firmware}/usr/share/qcom/sm7150/Xiaomi/surya";
   };
