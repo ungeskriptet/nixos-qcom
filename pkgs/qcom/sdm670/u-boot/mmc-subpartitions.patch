@@ -1,0 +1,22 @@
+diff --git a/board/qualcomm/qcom-phone.env b/board/qualcomm/qcom-phone.env
+index 5eaa2ceada8..f86f598339f 100644
+--- a/board/qualcomm/qcom-phone.env
++++ b/board/qualcomm/qcom-phone.env
+@@ -9,7 +9,7 @@ stderr=serial,vidconsole
+ fastboot=fastboot -l $fastboot_addr_r usb 0
+ 
+ # Always probe for UFS storage, though it should be done by board code.
+-preboot=scsi scan
++preboot=mmc rescan; part start mmc 0 userdata userdata_start; part size mmc 0 userdata userdata_size; blkmap create root; blkmap map root 0 0x${userdata_size} linear mmc 0 0x${userdata_start}
+ 
+ # Shortcut to enable USB serial gadget and disable bootretry
+ serial_gadget=setenv stdin serial,button-kbd,usbacm; \
+@@ -31,7 +31,7 @@ menucmd=setenv bootcmd run menucmd; bootmenu -1
+ # Pause is used so the output can be read on the display
+ bootmenu_0=Boot=bootefi bootmgr; pause
+ bootmenu_1=Enable serial console gadget=run serial_gadget
+-bootmenu_2=Enable USB mass storage=echo "Press any key to exit UMS mode"; ums 0 scsi 0
++bootmenu_2=Enable USB mass storage=echo "Press any key to exit UMS mode"; ums 0 mmc 0
+ bootmenu_3=Enable fastboot mode=echo "Press any key to exit fastboot mode"; run fastboot
+ # Disabling bootretry means we'll just drop the shell
+ bootmenu_4=Drop to shell=setenv bootretry -1

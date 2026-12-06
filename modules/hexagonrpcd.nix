@@ -25,6 +25,7 @@ in
 
     services.udev.extraRules = ''
       SUBSYSTEM=="misc", KERNEL=="fastrpc-*", OWNER="fastrpc", GROUP="fastrpc", MODE="600", TAG+="systemd"
+      SUBSYSTEM=="misc", KERNEL=="fastrpc-adsp-secure", SYMLINK="fastrpc-adsp"
     '';
 
     systemd.services.hexagonrpcd-adsp-rootpd = {

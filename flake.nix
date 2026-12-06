@@ -9,7 +9,7 @@
   };
 
   inputs = {
-    nixpkgs.url = "github:ungeskriptet/nixpkgs/bootctl-env";
+    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
   };
 
   outputs =
@@ -27,8 +27,11 @@
       packages = forAllSystems (system: {
         # Regular packges
         hkdm = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/hkdm.nix { };
-        stevia = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/stevia.nix { };
         swclock-offset = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/swclock-offset.nix { };
+        pil-squasher = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/pil-squasher.nix { };
+        alsa-ucm-conf-sdm670 =
+          nixpkgs.legacyPackages.${system}.callPackage ./pkgs/qcom/sdm670/alsa-ucm-conf
+            { };
         # Devices
         xiaomi-surya-huaxing = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/xiaomi/surya {
           inherit (inputs.self) nixosConfigurations;
@@ -38,7 +41,56 @@
           inherit (inputs.self) nixosConfigurations;
           variant = "tianma";
         };
+        google-sargo = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/google/sargo {
+          inherit (inputs.self) nixosConfigurations;
+        };
+        u-boot-sdm670 = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/qcom/sdm670/u-boot {
+          dtb = "qcom/sdm670-google-sargo";
+        };
+        google-sargo-flasher =
+          nixpkgs.legacyPackages.${system}.callPackage ./pkgs/google/sargo/flasher.nix
+            {
+              inherit inputs;
+            };
       });
+
+      nixosConfigurations.google-sargo = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
+        system = "aarch64-linux";
+        modules = [
+          ./device/google/sargo
+        ];
+      };
+
+      nixosConfigurations.google-sargo-cross = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./device/google/sargo
+          {
+            nixpkgs.buildPlatform = "x86_64-linux";
+            nixpkgs.hostPlatform = "aarch64-linux";
+          }
+        ];
+      };
+
+      nixosConfigurations.google-sargo-minimal = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
+        system = "aarch64-linux";
+        modules = [
+          ./device/google/sargo/base.nix
+        ];
+      };
+
+      nixosConfigurations.google-sargo-minimal-cross = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./device/google/sargo/base.nix
+          {
+            nixpkgs.buildPlatform = "x86_64-linux";
+            nixpkgs.hostPlatform = "aarch64-linux";
+          }
+        ];
+      };
 
       nixosConfigurations.xiaomi-surya-huaxing = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
