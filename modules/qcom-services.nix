@@ -1,4 +1,9 @@
-{ pkgs, inputs, ... }:
+{
+  pkgs,
+  config,
+  inputs,
+  ...
+}:
 {
   imports = [
     ./q6voiced.nix
@@ -10,11 +15,17 @@
       rmtfs
       tqftpserv
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.swclock-offset
+      _81voltd
     ];
 
     services = {
       rmtfs.wantedBy = [ "multi-user.target" ];
       tqftpserv.wantedBy = [ "multi-user.target" ];
+      "81voltd" = {
+        wantedBy = [ "multi-user.target" ];
+        # TODO: Upstream has After=ModemManager.target, is that correct?
+        after = [ config.systemd.services.ModemManager.name ];
+      };
     };
 
     targets = {
