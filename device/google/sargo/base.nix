@@ -30,6 +30,13 @@ in
         installDeviceTree = true;
       };
     };
+    kernel = {
+      sysctl = {
+        "net.ipv4.conf.default.rp_filter" = 0;
+        "net.ipv4.conf.all.rp_filter" = 0;
+        "vm.max_map_count" = 1048576;
+      };
+    };
     initrd = {
       extraFirmwarePaths = [
         "qcom/a630_gmu.bin"
@@ -156,6 +163,7 @@ in
         "v4l2vp8enc:NONE"
         "v4l2vp9dec:SECONDARY"
       ];
+      QT_QUICK_CONTROLS_MOBILE = "true";
     };
   };
 
