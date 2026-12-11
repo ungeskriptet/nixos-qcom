@@ -13,6 +13,7 @@
   programs = {
     git.enable = true;
     htop.enable = true;
+    calls.enable = true;
     neovim = {
       enable = true;
       defaultEditor = true;
@@ -47,6 +48,7 @@
     stevia
     supertuxkart
     bazaar
+    chatty
   ];
 
   services = {

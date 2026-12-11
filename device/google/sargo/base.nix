@@ -15,6 +15,7 @@ in
     ../../../modules/hexagonrpcd.nix
     ../../../modules/qcom-services.nix
     ../../../modules/usb-tethering.nix
+    ../../../modules/nixpkgs-config.nix
     ./repart.nix
     ./sdimage.nix
   ];
@@ -233,11 +234,14 @@ in
     };
   };
 
-  nixpkgs.overlays = [
-    (final: super: {
-      makeModulesClosure = x: super.makeModulesClosure (x // { allowMissing = true; });
-    })
-  ];
+  nixpkgs = {
+    overlays = [
+      (final: super: {
+        makeModulesClosure = x: super.makeModulesClosure (x // { allowMissing = true; });
+      })
+    ];
+    allowPackages = [ "olm" ];
+  };
 
   nix.settings = {
     experimental-features = [
