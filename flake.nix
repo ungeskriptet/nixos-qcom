@@ -29,6 +29,7 @@
         hkdm = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/hkdm.nix { };
         swclock-offset = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/swclock-offset.nix { };
         pil-squasher = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/pil-squasher.nix { };
+        msm-modem = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/qcom/msm-modem { };
         alsa-ucm-conf-sdm670 =
           nixpkgs.legacyPackages.${system}.callPackage ./pkgs/qcom/sdm670/alsa-ucm-conf
             { };

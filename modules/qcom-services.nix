@@ -15,6 +15,7 @@
       rmtfs
       tqftpserv
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.swclock-offset
+      inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.msm-modem
       _81voltd
     ];
 
@@ -26,6 +27,7 @@
         # TODO: Upstream has After=ModemManager.target, is that correct?
         after = [ config.systemd.services.ModemManager.name ];
       };
+      msm-modem-uim-selection.wantedBy = [ "multi-user.target" ];
     };
 
     targets = {
