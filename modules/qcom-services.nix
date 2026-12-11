@@ -1,6 +1,10 @@
 { pkgs, inputs, ... }:
 {
-  imports = [ ./q6voiced.nix ];
+  imports = [
+    ./q6voiced.nix
+    ./qcom-modem-gnss.nix
+  ];
+
   systemd = {
     packages = with pkgs; [
       rmtfs
@@ -16,5 +20,9 @@
     targets = {
       swclock-offset.wantedBy = [ "multi-user.target" ];
     };
+  };
+
+  services = {
+    qcom-modem-gnss.enable = true;
   };
 }
