@@ -5,16 +5,16 @@
   makeWrapper,
   coreutils,
 }:
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "swclock-offset";
-  version = "2.6-unstable-2025-12-03";
+  version = "0.3.0";
 
   src = fetchFromGitLab {
-    domain = "gitlab.postmarketos.org";
-    owner = "ungeskriptet";
+    domain = "gitlab.nura.eco";
+    owner = "nura";
     repo = "swclock-offset";
-    rev = "0cd87f6b1b687b71c4990722cac357f1c5ba4058";
-    hash = "sha256-SO8PrSZ5/3g8lRprEVY0Rbao2XSwLpqprQ3hPtOuP70=";
+    tag = finalAttrs.version;
+    hash = "sha256-4iVSua0UJuom0QxZNVUHo8lD3Pcke6CoHIozaG9JO3c=";
   };
 
   dontBuild = true;
@@ -38,10 +38,10 @@ stdenv.mkDerivation {
 
   meta = {
     description = "Save and restore time on devices with read-only real-time clocks";
-    homepage = "https://gitlab.postmarketos.org/postmarketOS/swclock-offset";
+    homepage = "https://gitlab.nura.eco/nura/swclock-offset";
     platform = lib.platforms.linux;
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ ungeskriptet ];
     mainProgram = "swclock-offset-boot";
   };
-}
+})
