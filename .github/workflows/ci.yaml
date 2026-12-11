@@ -25,4 +25,4 @@ jobs:
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
       - name: Build google-sargo
-        run: nix build --accept-flake-config -L .#nixosConfigurations.google-sargo-minimal.config.system.build.toplevel --max-jobs 1
+        run: nix build --accept-flake-config -L .#nixosConfigurations.google-sargo.config.system.build.toplevel --max-jobs 1
