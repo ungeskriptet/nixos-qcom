@@ -16,6 +16,7 @@ in
     ../../../modules/qcom-services.nix
     ../../../modules/usb-tethering.nix
     ../../../modules/nixpkgs-config.nix
+    ../../../modules/module-list.nix
     ./repart.nix
     ./sdimage.nix
   ];

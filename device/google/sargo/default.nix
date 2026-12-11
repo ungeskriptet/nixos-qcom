@@ -82,6 +82,7 @@
         q6voice_device = "4";
       };
     };
+    clampazzo.enable = true;
   };
 
   hardware = {

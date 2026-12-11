@@ -1,0 +1,44 @@
+From 40f1ee8265bcbf5fe156447411346e3ded8baf1a Mon Sep 17 00:00:00 2001
+From: David Wronek <david.wronek@mainlining.org>
+Date: Fri, 11 Dec 2026 23:55:18 +0100
+Subject: [PATCH] dist: set ExecStart based on bindir
+
+Signed-off-by: David Wronek <david.wronek@mainlining.org>
+---
+ dist/{clampazzo.service => clampazzo.service.in} | 2 +-
+ justfile                                         | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+ rename dist/{clampazzo.service => clampazzo.service.in} (76%)
+
+diff --git a/dist/clampazzo.service b/dist/clampazzo.service.in
+similarity index 76%
+rename from dist/clampazzo.service
+rename to dist/clampazzo.service.in
+index 9be64ad..d979ba8 100644
+--- a/dist/clampazzo.service
++++ b/dist/clampazzo.service.in
+@@ -3,4 +3,4 @@ Description=uclamp floor and focus boost for the Wayland session
+ 
+ [Service]
+ Type=simple
+-ExecStart=/usr/bin/clampazzo
++ExecStart=_BINDIR_/clampazzo
+diff --git a/justfile b/justfile
+index 923876b..3cfa6fd 100644
+--- a/justfile
++++ b/justfile
+@@ -9,10 +9,10 @@ build:
+ install:
+     install -Dm755 target/release/clampazzo {{destdir}}{{bindir}}/clampazzo
+     install -Dm644 dist/clampazzo.path {{destdir}}{{systemddir}}/user/clampazzo.path
+-    install -Dm644 dist/clampazzo.service {{destdir}}{{systemddir}}/user/clampazzo.service
+     install -Dm644 dist/service.d/clampazzo.conf {{destdir}}{{systemddir}}/user/service.d/clampazzo.conf
+     install -Dm644 dist/scope.d/clampazzo.conf {{destdir}}{{systemddir}}/user/scope.d/clampazzo.conf
+     install -Dm644 "dist/user@.service.d/clampazzo.conf" "{{destdir}}{{systemddir}}/system/user@.service.d/clampazzo.conf"
++    sed -e 's+_BINDIR_+{{bindir}}+g' dist/clampazzo.service.in > {{destdir}}{{systemddir}}/user/clampazzo.service
+ 
+ # Boot a VM for a UI (phosh, plasma-mobile, gnome). It should only build the image if missing
+ test ui: build (_vm-image ui)
+-- 
+2.56.1
+
