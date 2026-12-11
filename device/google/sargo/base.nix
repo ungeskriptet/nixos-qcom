@@ -185,6 +185,12 @@ in
         SUBSYSTEM=="misc", KERNEL=="fastrpc-sdsp*", ENV{IIO_SENSOR_PROXY_TYPE}+="ssc-accel ssc-proximity"
       '';
     };
+    upower = {
+      percentageLow = 10;
+      percentageCritical = 5;
+      percentageAction = 3;
+      criticalPowerAction = "PowerOff";
+    };
   };
 
   programs.git.enable = true;

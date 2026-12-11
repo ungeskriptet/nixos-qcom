@@ -28,29 +28,30 @@
   };
 
   environment.systemPackages = with pkgs; [
+    snapshot
+    passes
     alsa-utils
-    bitwarden-desktop
-    epiphany
     fastfetch
     firefox-mobile
-    flare-signal
     fractal
     gnome-console
     gnome-maps
     gnome-text-editor
+    gnome-system-monitor
     loupe
     nautilus
     papers
     phosh-mobile-settings
-    polari
     ripgrep
     showtime
     stevia
     supertuxkart
-    telegram-desktop
+    bazaar
   ];
 
   services = {
+    flatpak.enable = true;
+    tailscale.enable = true;
     avahi = {
       enable = true;
       nssmdns4 = true;
@@ -80,8 +81,6 @@
       };
     };
   };
-
-  i18n.inputMethod.enable = false;
 
   hardware = {
     sensor.iio.enable = true;
