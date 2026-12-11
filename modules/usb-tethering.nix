@@ -88,6 +88,7 @@
         address = [ "172.16.42.1/24" ];
         matchConfig.Name = "usb0";
         networkConfig.DHCPServer = "yes";
+        linkConfig.RequiredForOnline = false;
         dhcpServerConfig = {
           PoolOffset = 10;
           PoolSize = 100;
