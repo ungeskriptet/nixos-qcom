@@ -235,6 +235,13 @@ in
       extraRules = ''
         SUBSYSTEM=="misc", KERNEL=="fastrpc-adsp*", ENV{IIO_SENSOR_PROXY_TYPE}+="ssc-accel ssc-proximity"
         SUBSYSTEM=="misc", KERNEL=="fastrpc-sdsp*", ENV{IIO_SENSOR_PROXY_TYPE}+="ssc-accel ssc-proximity"
+        IMPORT{builtin}="path_id", IMPORT{builtin}="blkid"
+        ENV{ID_PATH}=="", GOTO="setro_end"
+        ENV{ID_PART_ENTRY_NAME}=="", GOTO="setro_end"
+        ACTION=="add", SUBSYSTEM=="block", \
+          ENV{ID_PATH}=="platform-7c4000.mmc", ENV{ID_PART_ENTRY_NAME}!="userdata", \
+          RUN+="${lib.getExe' pkgs.util-linux "blockdev"} --setro $devnode"
+        LABEL="setro_end"
       '';
     };
     upower = {
