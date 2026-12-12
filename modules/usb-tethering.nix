@@ -84,6 +84,7 @@
     };
     network = {
       enable = true;
+      wait-online.enable = false;
       networks.usb0 = {
         address = [ "172.16.42.1/24" ];
         matchConfig.Name = "usb0";
