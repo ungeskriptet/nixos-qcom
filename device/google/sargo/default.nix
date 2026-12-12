@@ -1,4 +1,5 @@
 {
+  lib,
   pkgs,
   inputs,
   ...
@@ -75,6 +76,15 @@
         outputs.DSI-1.scale = 3;
       };
     };
+    displayManager.phrog = {
+      enable = true;
+      osk.package = pkgs.stevia;
+      phocConfig = {
+        "output:DSI-1" = {
+          scale = 3;
+        };
+      };
+    };
     q6voiced = {
       enable = true;
       config = {
@@ -83,6 +93,12 @@
       };
     };
     clampazzo.enable = true;
+  };
+
+  systemd = {
+    services = {
+      phosh.wantedBy = lib.mkForce [ ];
+    };
   };
 
   hardware = {

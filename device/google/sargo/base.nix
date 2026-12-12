@@ -81,6 +81,18 @@ in
   };
 
   systemd = {
+    oomd = {
+      enableSystemSlice = true;
+      enableRootSlice = true;
+    };
+    user = {
+      slices = {
+        app.sliceConfig = {
+          ManagedOOMMemoryPressure = "kill";
+          ManagedOOMMemoryPressureLimit = "50%";
+        };
+      };
+    };
     services = {
       expand-root-partition = {
         description = "Grow the root partition";
@@ -145,6 +157,17 @@ in
           rm -f /nix-path-registration
         '';
       };
+      iio-sensor-proxy.serviceConfig = {
+        TimeoutStopSec = 3;
+      };
+    };
+  };
+
+  security.pam.services = {
+    sshd.rules.session.systemd = {
+      settings = {
+        inhibit = "sleep";
+      };
     };
   };
 
@@ -195,7 +218,11 @@ in
   };
 
   services = {
+    journald.settings.Journal = {
+      SystemMaxUse = "1G";
+    };
     logind.settings.Login = {
+      NAutoVTs = 6;
       HandlePowerKey = "ignore";
       HandlePowerKeyLongPress = "poweroff";
     };
