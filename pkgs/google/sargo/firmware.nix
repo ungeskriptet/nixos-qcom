@@ -45,6 +45,11 @@ stdenvNoCC.mkDerivation {
 
   sourceRoot = ".";
 
+  outputs = [
+    "out"
+    "hexagon"
+  ];
+
   nativeBuildInputs = [
     pil-squasher
     hexagonrpc.tools
@@ -99,13 +104,13 @@ stdenvNoCC.mkDerivation {
     install -Dm644 modem-sargo/modemfw/modemr.jsn \
       "$out"/lib/firmware/qcom/sdm670/sargo/modemr.jsn
 
-    mkdir -p "$out"/share/qcom/sdm670/Google/sargo/sensors/registry
+    mkdir -p "$hexagon"/share/qcom/sdm670/Google/sargo/sensors/registry
     sscregistrygen -p OEM -s 336 \
       muppets-sargo/proprietary/vendor/etc/sensors/config \
-      "$out"/share/qcom/sdm670/Google/sargo/sensors/registry
+      "$hexagon"/share/qcom/sdm670/Google/sargo/sensors/registry
 
-    ln -s sargo "$out"/share/qcom/sdm670/Google/bonito
-    ln -s sargo "$out"/share/qcom/sdm670/Google/b4s4-sdm670
+    ln -s sargo "$hexagon"/share/qcom/sdm670/Google/bonito
+    ln -s sargo "$hexagon"/share/qcom/sdm670/Google/b4s4-sdm670
 
     install -Dm644 ${acdbData} "$out"/lib/firmware/qcom/sdm670/sargo/Global_cal.acdb
 

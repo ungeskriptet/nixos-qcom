@@ -1,20 +1,34 @@
 {
   lib,
-  config,
   pkgs,
+  config,
+  inputs,
   ...
 }:
 let
   cfg = config.services.hexagonrpcd;
-  hexagonrpcd = "${pkgs.hexagonrpc}/bin/hexagonrpcd";
-  description = "Daemon to support Qualcomm Hexagon";
 in
 {
-  options.services.hexagonrpcd.firmwareDir = lib.mkOption {
-    type = lib.types.path;
-    description = "Path to a directory containing firmware files";
+  options.services.hexagonrpcd = {
+    enable = lib.mkEnableOption "hexagonrpcd";
+    package =
+      lib.mkPackageOption inputs.self.packages.${pkgs.stdenv.hostPlatform.system} "hexagonrpc"
+        { };
+    firmwarePackage = lib.mkOption {
+      description = ''
+        The firmware package to use.
+      '';
+      type = lib.types.nullOr lib.types.package;
+      default = null;
+    };
   };
-  config = {
+  config = lib.mkIf cfg.enable {
+    assertions = [
+      {
+        assertion = cfg.firmwarePackage != null;
+        message = "services.hexagonrpcd.firmwarePackage must be set";
+      }
+    ];
     users = {
       groups.fastrpc = { };
       users.fastrpc = {
@@ -23,57 +37,21 @@ in
       };
     };
 
+    environment = {
+      systemPackages = [ cfg.firmwarePackage ];
+    };
+
     services.udev.extraRules = ''
       SUBSYSTEM=="misc", KERNEL=="fastrpc-*", OWNER="fastrpc", GROUP="fastrpc", MODE="600", TAG+="systemd"
       SUBSYSTEM=="misc", KERNEL=="fastrpc-adsp-secure", SYMLINK="fastrpc-adsp"
     '';
 
-    systemd.services.hexagonrpcd-adsp-rootpd = {
-      description = "${description} ADSP virtual filesystem for RootPD";
-      wantedBy = [ "multi-user.target" ];
-      unitConfig.ConditionPathExists = [
-        "!/dev/fastrpc-sdsp"
-        "/dev/fastrpc-adsp"
-      ];
-      serviceConfig = {
-        ExecStart = "${hexagonrpcd} -f /dev/fastrpc-adsp -d adsp -R ${cfg.firmwareDir}";
-        Restart = "always";
-        RestartSec = "3";
-        User = "fastrpc";
-        Group = "fastrpc";
-      };
-    };
-
-    systemd.services.hexagonrpcd-adsp-sensorspd = {
-      description = "${description} ADSP virtual filesystem for SensorPD";
-      conflicts = [ "suspend.target" ];
-      before = [ "suspend.target" ];
-      wantedBy = [ "multi-user.target" ];
-      unitConfig.ConditionPathExists = [
-        "!/dev/fastrpc-sdsp"
-        "/dev/fastrpc-adsp"
-      ];
-      serviceConfig = {
-        ExecStart = "${hexagonrpcd} -f /dev/fastrpc-adsp -d adsp -s -R ${cfg.firmwareDir}";
-        Restart = "always";
-        RestartSec = "3";
-        User = "fastrpc";
-        Group = "fastrpc";
-      };
-    };
-
-    systemd.services.hexagonrpcd-sdsp = {
-      description = "Daemon to support Qualcomm Hexagon SDSP virtual filesystem";
-      conflicts = [ "suspend.target" ];
-      before = [ "suspend.target" ];
-      wantedBy = [ "multi-user.target" ];
-      unitConfig.ConditionPathExists = [ "/dev/fastrpc-sdsp" ];
-      serviceConfig = {
-        ExecStart = "${hexagonrpcd} -f /dev/fastrpc-sdsp -d sdsp -s -R ${cfg.firmwareDir}";
-        Restart = "always";
-        RestartSec = "3";
-        User = "fastrpc";
-        Group = "fastrpc";
+    systemd = {
+      packages = [ cfg.package ];
+      services = {
+        hexagonrpcd-adsp-rootpd.wantedBy = [ "multi-user.target" ];
+        hexagonrpcd-adsp-sensorspd.wantedBy = [ "multi-user.target" ];
+        hexagonrpcd-sdsp.wantedBy = [ "multi-user.target" ];
       };
     };
   };

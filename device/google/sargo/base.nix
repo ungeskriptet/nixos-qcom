@@ -227,7 +227,10 @@ in
       HandlePowerKeyLongPress = "poweroff";
     };
     openssh.enable = true;
-    hexagonrpcd.firmwareDir = "${firmware}/share/qcom/sdm670/Google/sargo";
+    hexagonrpcd = {
+      enable = true;
+      firmwarePackage = firmware.hexagon;
+    };
     udev = {
       extraRules = ''
         SUBSYSTEM=="misc", KERNEL=="fastrpc-adsp*", ENV{IIO_SENSOR_PROXY_TYPE}+="ssc-accel ssc-proximity"
