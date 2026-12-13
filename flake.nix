@@ -47,7 +47,7 @@
         google-sargo = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/google/sargo {
           inherit (inputs.self) nixosConfigurations;
         };
-        u-boot-sdm670 = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/qcom/sdm670/u-boot {
+        google-sargo-u-boot = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/qcom/sdm670/u-boot {
           dtb = "qcom/sdm670-google-sargo";
         };
         google-sargo-flasher =

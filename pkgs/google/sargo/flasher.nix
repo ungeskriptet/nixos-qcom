@@ -5,7 +5,7 @@
   android-tools,
 }:
 let
-  uboot = inputs.self.packages.${stdenvNoCC.hostPlatform.system}.u-boot-sdm670;
+  uboot = inputs.self.packages.${stdenvNoCC.hostPlatform.system}.google-sargo-u-boot;
   repartImage = inputs.self.packages.${stdenvNoCC.hostPlatform.system}.google-sargo;
 in
 writeShellApplication {

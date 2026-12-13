@@ -1,69 +1,61 @@
 {
   lib,
-  pkgs,
-  pkgsCross,
-  fetchFromGitLab,
-  fetchpatch,
-  bison,
-  dtb,
-  flex,
-  gnutls,
+  buildUBoot,
   mkbootimg-osm0sis,
-  openssl,
-  xxd,
+  dtb,
 }:
-let
-  buildPkgs = if pkgs.stdenv.system == "aarch64-linux" then pkgs else pkgsCross.aarch64-multiplatform;
-  version = "2026.10";
-in
-buildPkgs.buildUBoot {
-  inherit version;
-
-  src = fetchFromGitLab {
-    domain = "git.u-boot-project.org";
-    owner = "u-boot";
-    repo = "u-boot";
-    tag = "v${version}";
-    hash = "sha256-BXIpyAY+uKSohrdG4BxAo0zq4CYmh2z9rFw1jA7Yu8s=";
-  };
-
-  patches = [
-    (fetchpatch {
-      url = "https://github.com/sm7150-mainline/u-boot/commit/f8c04469e8284aa2f1691a30aa3b7dc59fa0b8cd.patch";
-      hash = "sha256-9QBjGpn3jZjmHf7hoHrkmsfhy0GJw+VQVB76a78IF38=";
-    })
-    ./mmc-subpartitions.patch
-  ];
-
-  nativeBuildInputs = [
-    bison
-    flex
-    gnutls
-    mkbootimg-osm0sis
-    openssl
-    xxd
-  ];
+buildUBoot {
+  # scan userdata partition for subpartitions
+  prePatch = ''
+    substituteInPlace board/qualcomm/qcom-phone.env --replace-fail \
+      'preboot=scsi scan' \
+      'preboot=${
+        lib.concatStringsSep "; " [
+          "mmc rescan"
+          "part start mmc 0 userdata userdata_start"
+          "part size mmc 0 userdata userdata_size"
+          "blkmap create root"
+          "blkmap map root 0 0x\${userdata_size} linear mmc 0 0x\${userdata_start}"
+        ]
+      }'
+  '';
 
   defconfig = lib.concatStringsSep " " [
     "qcom_defconfig"
     "qcom-phone.config"
+    "google-pixel.config"
   ];
 
-  extraMakeFlags = [
-    "CONFIG_DEFAULT_DEVICE_TREE=${dtb}"
-    "CONFIG_CMD_SMBIOS=y"
-    "CONFIG_BLKMAP=y"
-    "CONFIG_CMD_BLKMAP=y"
-    "CONFIG_CMD_UFETCH=y"
-  ];
-
-  extraMeta.platforms = [ "aarch64-linux" ];
+  # blkmap let's us boot from subpartitions
+  extraConfig = ''
+    CONFIG_DEFAULT_DEVICE_TREE=qcom/sdm670-google-sargo
+    CONFIG_BLKMAP=y
+    CONFIG_CMD_BLKMAP=y
+  '';
 
   preInstall = ''
     gzip -c u-boot-nodtb.bin > u-boot-nodtb.bin.gz
     cat u-boot-nodtb.bin.gz dts/upstream/src/arm64/${dtb}.dtb > uboot-dtb
-    mkbootimg --base 0x0 --kernel_offset 0x8000 --pagesize 4096 --kernel uboot-dtb -o u-boot.img
+    ${lib.getExe mkbootimg-osm0sis} --base 0x0 --kernel_offset 0x8000 \
+      --pagesize 2048 --kernel uboot-dtb -o u-boot.img
   '';
 
-  filesToInstall = [ "u-boot.img" ];
+  filesToInstall = [
+    "u-boot.img"
+  ];
+
+  strictDeps = true;
+
+  extraMeta = {
+    platforms = [ "aarch64-linux" ];
+    longDescription = ''
+      Second-stage boot loader for the Google Pixel 3a (sargo).
+
+      Flashing instructions:
+      1. Reboot into the bootloader mode (Power + Volume Down)
+      2. Flash U-Boot: `fastboot flash boot u-boot.img`
+      3. Erase the dtbo partition: `fastboot erase dtbo`
+      4. Reboot: `fastboot reboot`
+    '';
+  };
 }
