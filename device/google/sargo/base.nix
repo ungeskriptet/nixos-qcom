@@ -63,12 +63,10 @@ in
         "ttynull"
       ];
       supportedFilesystems.ext4 = true;
-      systemd.storePaths = [
-        (lib.getExe' pkgs.multipath-tools "kpartx")
-      ];
       services.udev.rules = ''
-        IMPORT{db}="ID_PART_ENTRY_NAME"
-        SUBSYSTEM=="block", ENV{ID_PART_ENTRY_NAME}=="userdata", RUN+="${lib.getExe' pkgs.multipath-tools "kpartx"} -afs $devnode"
+        SUBSYSTEM=="block", ENV{ID_CDROM}!="1", \
+          ENV{ID_PART_GPT_AUTO_ROOT_DISK_NEEDS_LOOP}=="1", \
+          ENV{SYSTEMD_WANTS}+="systemd-loop@.service"
       '';
     };
     kernelModules = [
