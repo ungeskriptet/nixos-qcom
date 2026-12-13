@@ -51,6 +51,7 @@
     bazaar
     chatty
     gnome-calculator
+    gapless
   ];
 
   services = {
