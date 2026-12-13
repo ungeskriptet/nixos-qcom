@@ -39,7 +39,7 @@
     gnome-console
     gnome-maps
     gnome-text-editor
-    gnome-system-monitor
+    gnome-usage
     loupe
     nautilus
     papers
