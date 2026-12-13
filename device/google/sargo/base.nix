@@ -244,8 +244,6 @@ in
     };
     udev = {
       extraRules = ''
-        SUBSYSTEM=="misc", KERNEL=="fastrpc-adsp*", ENV{IIO_SENSOR_PROXY_TYPE}+="ssc-accel ssc-proximity"
-        SUBSYSTEM=="misc", KERNEL=="fastrpc-sdsp*", ENV{IIO_SENSOR_PROXY_TYPE}+="ssc-accel ssc-proximity"
         IMPORT{builtin}="path_id", IMPORT{builtin}="blkid"
         ENV{ID_PATH}=="", GOTO="setro_end"
         ENV{ID_PART_ENTRY_NAME}=="", GOTO="setro_end"
