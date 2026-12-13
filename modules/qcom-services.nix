@@ -20,6 +20,15 @@
     ];
 
     services = {
+      rmtfs-dir = {
+        unitConfig = {
+          # https://github.com/linux-msm/rmtfs/pull/39
+          ConditionFirmware = [
+            "!device-tree-compatible(qcom,sdm670)"
+            "!device-tree-compatible(qcom,sdm845)"
+          ];
+        };
+      };
       rmtfs.wantedBy = [ "multi-user.target" ];
       tqftpserv.wantedBy = [ "multi-user.target" ];
       "81voltd" = {
