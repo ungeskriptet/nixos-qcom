@@ -214,7 +214,18 @@ in
     useNetworkd = lib.mkDefault true;
     useDHCP = lib.mkDefault false;
     firewall.enable = lib.mkDefault false;
-    networkmanager.enable = lib.mkDefault true;
+    networkmanager = {
+      enable = lib.mkDefault true;
+      settings = {
+        device = {
+          "wifi.scan-rand-mac-address" = true;
+        };
+        connection = {
+          "wifi.cloned-mac-address" = "stable";
+          "ethernet.cloned-mac-address" = "stable";
+        };
+      };
+    };
   };
 
   services = {
