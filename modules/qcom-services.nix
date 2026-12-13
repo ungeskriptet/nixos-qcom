@@ -37,5 +37,6 @@
 
   services = {
     qcom-modem-gnss.enable = true;
+    bootmac.enable = true;
   };
 }

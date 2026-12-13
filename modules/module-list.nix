@@ -1,3 +1,6 @@
 { ... }: {
-  imports = [ ./clampazzo.nix ];
+  imports = [
+    ./bootmac.nix
+    ./clampazzo.nix
+  ];
 }

@@ -32,6 +32,7 @@
         msm-modem = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/qcom/msm-modem { };
         clampazzo = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/clampazzo { };
         hexagonrpc = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/qcom/hexagonrpc.nix { };
+        bootmac = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/bootmac { };
         alsa-ucm-conf-sdm670 =
           nixpkgs.legacyPackages.${system}.callPackage ./pkgs/qcom/sdm670/alsa-ucm-conf
             { };

@@ -1,0 +1,66 @@
+From dbc10b98688daeedb9183009017e7cb44cf6acfc Mon Sep 17 00:00:00 2001
+From: David Wronek <david.wronek@mainlining.org>
+Date: Sun, 13 Dec 2026 15:50:58 +0100
+Subject: [PATCH 2/2] udev: set RUN+= based on bindir
+
+Signed-off-by: David Wronek <david.wronek@mainlining.org>
+---
+ ...mac-bluetooth.rules => bootmac-bluetooth.rules.in |  2 +-
+ bootmac-wifi.rules => bootmac-wifi.rules.in          |  2 +-
+ meson.build                                          | 12 ++++++++++--
+ 3 files changed, 12 insertions(+), 4 deletions(-)
+ rename bootmac-bluetooth.rules => bootmac-bluetooth.rules.in (88%)
+ rename bootmac-wifi.rules => bootmac-wifi.rules.in (90%)
+
+diff --git a/bootmac-bluetooth.rules b/bootmac-bluetooth.rules.in
+similarity index 88%
+rename from bootmac-bluetooth.rules
+rename to bootmac-bluetooth.rules.in
+index 2e43dbd..f0cdcb1 100644
+--- a/bootmac-bluetooth.rules
++++ b/bootmac-bluetooth.rules.in
+@@ -8,4 +8,4 @@
+ ACTION=="add", SUBSYSTEM=="bluetooth", KERNEL=="hci0", TEST=="/run/systemd/system", TAG+="systemd", ENV{SYSTEMD_WANTS}="bootmac@bluetooth.service"
+ 
+ # Otherwise, run directly
+-ACTION=="add", SUBSYSTEM=="bluetooth", KERNEL=="hci0", TEST!="/run/systemd/system", RUN+="/usr/bin/bootmac --bluetooth"
++ACTION=="add", SUBSYSTEM=="bluetooth", KERNEL=="hci0", TEST!="/run/systemd/system", RUN+="@bindir@/bootmac --bluetooth"
+diff --git a/bootmac-wifi.rules b/bootmac-wifi.rules.in
+similarity index 90%
+rename from bootmac-wifi.rules
+rename to bootmac-wifi.rules.in
+index 6995186..47202b8 100644
+--- a/bootmac-wifi.rules
++++ b/bootmac-wifi.rules.in
+@@ -8,4 +8,4 @@
+ ACTION=="add", SUBSYSTEM=="net", KERNEL=="wlan0", TEST=="/run/systemd/system", TAG+="systemd", ENV{SYSTEMD_WANTS}="bootmac@wlan.service"
+ 
+ # Otherwise, run directly
+-ACTION=="add", SUBSYSTEM=="net", KERNEL=="wlan0", TEST!="/run/systemd/system", RUN+="/usr/bin/bootmac --wlan"
++ACTION=="add", SUBSYSTEM=="net", KERNEL=="wlan0", TEST!="/run/systemd/system", RUN+="@bindir@/bootmac --wlan"
+diff --git a/meson.build b/meson.build
+index af6bc3e..b8eee2e 100644
+--- a/meson.build
++++ b/meson.build
+@@ -23,8 +23,16 @@ else
+     udev_rules_dir = libdir / 'udev' / 'rules.d'
+ endif
+ 
+-bt_udev_rules = 'bootmac-bluetooth.rules'
+-wifi_udev_rules = 'bootmac-wifi.rules'
++bt_udev_rules = configure_file(
++    input: 'bootmac-bluetooth.rules.in',
++    output: 'bootmac-bluetooth.rules',
++    configuration: {'bindir': bindir},
++)
++wifi_udev_rules = configure_file(
++    input: 'bootmac-wifi.rules.in',
++    output: 'bootmac-wifi.rules',
++    configuration: {'bindir': bindir},
++)
+ 
+ if systemd.found()
+     systemd_system_unit_dir = systemd.get_variable(
+-- 
+2.56.1
+
