@@ -50,6 +50,7 @@
     supertuxkart
     bazaar
     chatty
+    gnome-calculator
   ];
 
   services = {
