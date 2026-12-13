@@ -97,7 +97,7 @@
 
   systemd = {
     services = {
-      phosh.wantedBy = lib.mkForce [ ];
+      phosh.enable = false;
     };
   };
 
