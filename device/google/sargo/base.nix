@@ -257,6 +257,7 @@ in
       percentageAction = 3;
       criticalPowerAction = "PowerOff";
     };
+    mmglru.enable = true;
   };
 
   programs.git.enable = true;
