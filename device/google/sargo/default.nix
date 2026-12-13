@@ -99,6 +99,11 @@
     services = {
       phosh.enable = false;
     };
+    user = {
+      services = {
+        xdg-user-dirs.wantedBy = [ "graphical-session-pre.target" ];
+      };
+    };
   };
 
   hardware = {
