@@ -2,9 +2,10 @@
   lib,
   buildUBoot,
   mkbootimg-osm0sis,
+  xxd,
   dtb,
 }:
-buildUBoot {
+(buildUBoot {
   # scan userdata partition for subpartitions
   prePatch = ''
     substituteInPlace board/qualcomm/qcom-phone.env --replace-fail \
@@ -58,4 +59,7 @@ buildUBoot {
       4. Reboot: `fastboot reboot`
     '';
   };
-}
+}).overrideAttrs
+  (prev: {
+    nativeBuildInputs = prev.nativeBuildInputs ++ [ xxd ];
+  })
