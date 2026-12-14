@@ -45,17 +45,9 @@
           inherit (inputs.self) nixosConfigurations;
           variant = "tianma";
         };
-        google-sargo = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/google/sargo {
-          inherit (inputs.self) nixosConfigurations;
-        };
-        google-sargo-u-boot = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/qcom/sdm670/u-boot {
+        google-sargo-uboot = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/qcom/sdm670/u-boot {
           dtb = "qcom/sdm670-google-sargo";
         };
-        google-sargo-flasher =
-          nixpkgs.legacyPackages.${system}.callPackage ./pkgs/google/sargo/flasher.nix
-            {
-              inherit inputs;
-            };
       });
 
       nixosConfigurations.google-sargo = nixpkgs.lib.nixosSystem {
