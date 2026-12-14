@@ -1,14 +1,17 @@
 # nixos-qcom
-> Note: It's recommended to build on an aarch64-linux host since the cross-compiled packages aren't available in any binary caches and building with QEMU is quite slow.
+> Note: It's recommended to build on an aarch64-linux host since most cross-compiled packages aren't available in any binary caches and building with QEMU is quite slow.
 
-Use this command to build on an aarch64-linux or x86_64-linux host:
+Use this command to run the flasher:
 ```
-$ nix build git+https://codeberg.org/ungeskriptet/nixos-qcom#<device name>
+# Build on aarch64-linux natively:
+$ nix run -L .#nixosConfigurations.google-sargo-minimal.config.nixos-qcom.flasher
+
+# Cross-compile from x86_64-linux to aarch64-linux:
+$ nix run -L .#nixosConfigurations.google-sargo-minimal-cross.config.nixos-qcom.flasher
 ```
 
 #### Supported devices:
-- `xiaomi-surya-huaxing`: Xiaomi POCO X3 NFC (Huaxing Panel)
-- `xiaomi-surya-tianma`: Xiaomi POCO X3 NFC (Tianma Panel)
+- `google-sargo`: Google Pixel 3a
 
 ## See also
 - [nixos-qcm6490](https://github.com/matthewcroughan/nixos-qcm6490), which this repo is partially based on

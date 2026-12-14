@@ -36,116 +36,49 @@
         alsa-ucm-conf-sdm670 =
           nixpkgs.legacyPackages.${system}.callPackage ./pkgs/qcom/sdm670/alsa-ucm-conf
             { };
-        # Devices
-        xiaomi-surya-huaxing = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/xiaomi/surya {
-          inherit (inputs.self) nixosConfigurations;
-          variant = "huaxing";
-        };
-        xiaomi-surya-tianma = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/xiaomi/surya {
-          inherit (inputs.self) nixosConfigurations;
-          variant = "tianma";
-        };
         google-sargo-uboot = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/qcom/sdm670/u-boot {
           dtb = "qcom/sdm670-google-sargo";
         };
       });
 
-      nixosConfigurations.google-sargo = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        system = "aarch64-linux";
-        modules = [
-          ./device/google/sargo
-        ];
-      };
+      nixosConfigurations = {
+        google-sargo = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          system = "aarch64-linux";
+          modules = [
+            ./device/google/sargo
+          ];
+        };
 
-      nixosConfigurations.google-sargo-cross = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        modules = [
-          ./device/google/sargo
-          {
-            nixpkgs.buildPlatform = "x86_64-linux";
-            nixpkgs.hostPlatform = "aarch64-linux";
-          }
-        ];
-      };
+        google-sargo-cross = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = [
+            ./device/google/sargo
+            {
+              nixpkgs.buildPlatform = "x86_64-linux";
+              nixpkgs.hostPlatform = "aarch64-linux";
+            }
+          ];
+        };
 
-      nixosConfigurations.google-sargo-minimal = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        system = "aarch64-linux";
-        modules = [
-          ./device/google/sargo/base.nix
-        ];
-      };
+        google-sargo-minimal = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          system = "aarch64-linux";
+          modules = [
+            ./device/google/sargo/base.nix
+          ];
+        };
 
-      nixosConfigurations.google-sargo-minimal-cross = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        modules = [
-          ./device/google/sargo/base.nix
-          {
-            nixpkgs.buildPlatform = "x86_64-linux";
-            nixpkgs.hostPlatform = "aarch64-linux";
-          }
-        ];
-      };
-
-      nixosConfigurations.xiaomi-surya-huaxing = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        system = "aarch64-linux";
-        modules = [
-          ./device/xiaomi/surya
-          { hardware.deviceTree.name = "qcom/sm7150-xiaomi-surya-huaxing.dtb"; }
-        ];
-      };
-
-      nixosConfigurations.xiaomi-surya-huaxing-minimal = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        system = "aarch64-linux";
-        modules = [
-          ./device/xiaomi/surya/base.nix
-          { hardware.deviceTree.name = "qcom/sm7150-xiaomi-surya-huaxing.dtb"; }
-        ];
-      };
-
-      nixosConfigurations.xiaomi-surya-huaxing-minimal-cross = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        modules = [
-          ./device/xiaomi/surya/base.nix
-          {
-            hardware.deviceTree.name = "qcom/sm7150-xiaomi-surya-huaxing.dtb";
-            nixpkgs.buildPlatform = "x86_64-linux";
-            nixpkgs.hostPlatform = "aarch64-linux";
-          }
-        ];
-      };
-
-      nixosConfigurations.xiaomi-surya-tianma = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        system = "aarch64-linux";
-        modules = [
-          ./device/xiaomi/surya
-          { hardware.deviceTree.name = "qcom/sm7150-xiaomi-surya-tianma.dtb"; }
-        ];
-      };
-
-      nixosConfigurations.xiaomi-surya-tianma-minimal = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        system = "aarch64-linux";
-        modules = [
-          ./device/xiaomi/surya/base.nix
-          { hardware.deviceTree.name = "qcom/sm7150-xiaomi-surya-tianma.dtb"; }
-        ];
-      };
-
-      nixosConfigurations.xiaomi-surya-tianma-minimal-cross = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        modules = [
-          ./device/xiaomi/surya/base.nix
-          {
-            hardware.deviceTree.name = "qcom/sm7150-xiaomi-surya-tianma.dtb";
-            nixpkgs.buildPlatform = "x86_64-linux";
-            nixpkgs.hostPlatform = "aarch64-linux";
-          }
-        ];
+        google-sargo-minimal-cross = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = [
+            ./device/google/sargo/base.nix
+            {
+              nixpkgs.buildPlatform = "x86_64-linux";
+              nixpkgs.hostPlatform = "aarch64-linux";
+            }
+          ];
+        };
       };
 
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt-tree);
