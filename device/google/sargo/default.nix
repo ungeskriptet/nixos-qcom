@@ -52,6 +52,7 @@
     chatty
     gnome-calculator
     gapless
+    diebahn
   ];
 
   services = {
