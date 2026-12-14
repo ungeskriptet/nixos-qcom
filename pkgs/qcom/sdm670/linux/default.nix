@@ -22,7 +22,7 @@ buildPkgs.buildLinux (
       owner = "sdm670-mainline";
       repo = "linux";
       tag = "sdm670-v${version}";
-      hash = "sha256-IduGmZSBa0+HwXBb+wfu8h10HrE+CxEROuHL1QOYcNg=";
+      hash = "sha256-kBQQPYs25joEj84wFmv7twy/y9PCGu0DIVZgfO2ulL4=";
       postFetch = ''
         cp ${
           fetchurl {
@@ -30,6 +30,9 @@ buildPkgs.buildLinux (
             hash = "sha256-pFEf3rDydPWqDYM2zIJZtbGjm2K+CWuNsUYJLvOO99M=";
           }
         } "$out"/arch/arm64/configs/sdm670_defconfig
+        substituteInPlace "$out"/arch/arm64/configs/sdm670_defconfig \
+          --replace-fail 'CONFIG_RTC_SYSTOHC_DEVICE="rtc0"' '# CONFIG_RTC_SYSTOHC is not set' \
+          --replace-fail 'CONFIG_RTC_SYSTOHC=y' 'CONFIG_RTC_SYSTOHC=n'
       '';
     };
 
