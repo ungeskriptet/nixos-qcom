@@ -91,38 +91,6 @@ in
       };
     };
     services = {
-      expand-root-partition = {
-        description = "Grow the root partition";
-        unitConfig = {
-          DefaultDependencies = false;
-          ConditionPathExists = "/nix-path-registration";
-        };
-        wantedBy = [ "sysinit.target" ];
-        before = [
-          "sysinit.target"
-          "shutdown.target"
-          "register-nix-paths.service"
-        ];
-        after = [ "local-fs.target" ];
-        conflicts = [ "shutdown.target" ];
-        restartIfChanged = false;
-        serviceConfig = {
-          Type = "oneshot";
-          RemainAfterExit = true;
-        };
-        path = with pkgs; [
-          e2fsprogs
-          multipath-tools
-          systemd
-          util-linux
-        ];
-        script = ''
-          echo ",+," | sfdisk -N2 --no-reread /dev/disk/by-partlabel/userdata
-          kpartx -u /dev/disk/by-partlabel/userdata
-          udevadm settle
-          resize2fs /dev/disk/by-label/NIXOS_ROOT
-        '';
-      };
       register-nix-paths = {
         description = "Register Nix Store Paths";
         unitConfig = {
