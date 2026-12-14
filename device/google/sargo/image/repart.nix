@@ -15,7 +15,18 @@ in
 
   boot = {
     loader.grub.enable = false;
-    initrd.systemd.repart.enable = true;
+  };
+
+  systemd = {
+    repart = {
+      enable = true;
+      partitions = {
+        "10-root" = {
+          Type = "root";
+          Label = "NIXOS_ROOT";
+        };
+      };
+    };
   };
 
   image.repart = {
