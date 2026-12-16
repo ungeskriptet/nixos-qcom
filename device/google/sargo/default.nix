@@ -55,6 +55,9 @@
     diebahn
     pipeline
     gnome-clocks
+    gnome-calendar
+    gnome-contacts
+    convey
   ];
 
   services = {
