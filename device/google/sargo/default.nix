@@ -53,6 +53,8 @@
     gnome-calculator
     gapless
     diebahn
+    pipeline
+    gnome-clocks
   ];
 
   services = {
