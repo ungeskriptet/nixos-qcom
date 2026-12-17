@@ -35,6 +35,10 @@ in
         "net.ipv4.conf.default.rp_filter" = 0;
         "net.ipv4.conf.all.rp_filter" = 0;
         "vm.max_map_count" = 1048576;
+        "vm.swappiness" = 133;
+        "vm.page-cluster" = 0;
+        "vm.overcommit_memory" = 1;
+        "vm.admin_reserve_kbytes" = 32768;
       };
     };
     initrd = {
