@@ -101,6 +101,12 @@
       };
     };
     clampazzo.enable = true;
+    zram-generator = {
+      enable = true;
+      settings = {
+        zram0 = { };
+      };
+    };
   };
 
   systemd = {
