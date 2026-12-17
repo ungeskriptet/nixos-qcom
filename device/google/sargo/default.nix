@@ -58,6 +58,7 @@
     gnome-calendar
     gnome-contacts
     convey
+    tuba
   ];
 
   services = {
