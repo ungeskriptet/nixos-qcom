@@ -9,7 +9,7 @@
   };
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/9b932d9f4180e7c95c2d29cc7ec93bd7bc69bd8f";
+    nixpkgs.url = "github:ungeskriptet/nixpkgs/phosh-pkgs";
   };
 
   outputs =
