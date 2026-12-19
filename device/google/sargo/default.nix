@@ -59,6 +59,7 @@
     gnome-contacts
     convey
     tuba
+    cameractrl
   ];
 
   services = {
