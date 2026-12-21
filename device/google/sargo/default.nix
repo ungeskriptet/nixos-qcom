@@ -60,6 +60,7 @@
     convey
     tuba
     cameractrl
+    phosh-osk-data
   ];
 
   services = {
