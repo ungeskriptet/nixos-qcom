@@ -61,6 +61,7 @@
     tuba
     cameractrl
     phosh-osk-data
+    dconf-editor
   ];
 
   services = {
