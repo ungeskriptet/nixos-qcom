@@ -67,6 +67,9 @@
     hunspellDicts.en-us
     hunspellDicts.pl-pl
     dconf-editor
+    phosh-file-selector
+    phosh-wifi-qr-connect
+    phosh-antispam
   ];
 
   services = {
