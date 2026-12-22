@@ -67,7 +67,6 @@
     hunspellDicts.en-us
     hunspellDicts.pl-pl
     dconf-editor
-    phosh-file-selector
     phosh-wifi-qr-connect
     phosh-antispam
   ];
@@ -119,9 +118,15 @@
         zram0 = { };
       };
     };
+    dbus.packages = with pkgs; [
+      phosh-file-selector
+    ];
   };
 
   systemd = {
+    packages = with pkgs; [
+      phosh-file-selector
+    ];
     services = {
       phosh.enable = false;
     };
