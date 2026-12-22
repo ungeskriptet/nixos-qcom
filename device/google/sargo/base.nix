@@ -182,6 +182,7 @@ in
   networking = {
     useNetworkd = lib.mkDefault true;
     useDHCP = lib.mkDefault false;
+    hostName = lib.mkDefault "google-sargo";
     firewall.enable = lib.mkDefault false;
     networkmanager = {
       enable = lib.mkDefault true;
