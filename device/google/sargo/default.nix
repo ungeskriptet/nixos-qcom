@@ -60,7 +60,12 @@
     convey
     tuba
     cameractrl
-    phosh-osk-data
+    phosh-osk-data.de
+    phosh-osk-data.en
+    phosh-osk-data.pl
+    hunspellDicts.de-de
+    hunspellDicts.en-us
+    hunspellDicts.pl-pl
     dconf-editor
   ];
 
