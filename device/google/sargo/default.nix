@@ -69,6 +69,8 @@
     dconf-editor
     phosh-wifi-qr-connect
     phosh-antispam
+    bustle
+    d-spy
   ];
 
   services = {
