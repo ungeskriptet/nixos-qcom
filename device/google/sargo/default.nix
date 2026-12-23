@@ -71,6 +71,7 @@
     phosh-antispam
     bustle
     d-spy
+    phosh-file-selector
   ];
 
   services = {
@@ -120,15 +121,9 @@
         zram0 = { };
       };
     };
-    dbus.packages = with pkgs; [
-      phosh-file-selector
-    ];
   };
 
   systemd = {
-    packages = with pkgs; [
-      phosh-file-selector
-    ];
     services = {
       phosh.enable = false;
     };
