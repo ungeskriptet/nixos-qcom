@@ -72,6 +72,7 @@
     bustle
     d-spy
     phosh-file-selector
+    immich-cli
   ];
 
   services = {
