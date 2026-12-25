@@ -202,11 +202,6 @@ in
     journald.settings.Journal = {
       SystemMaxUse = "1G";
     };
-    logind.settings.Login = {
-      NAutoVTs = 6;
-      HandlePowerKey = "ignore";
-      HandlePowerKeyLongPress = "poweroff";
-    };
     openssh.enable = true;
     hexagonrpcd = {
       enable = true;
