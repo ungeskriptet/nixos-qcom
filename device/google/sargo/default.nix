@@ -75,6 +75,17 @@
     immich-cli
   ];
 
+  boot = {
+    plymouth = {
+      enable = true;
+      extraConfig = ''
+        DeviceScale=1
+        # Let power button act like escape
+        XkbExtraEscButton=0x1008ff2a
+      '';
+    };
+  };
+
   services = {
     flatpak.enable = true;
     tailscale.enable = true;
