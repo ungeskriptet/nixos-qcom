@@ -133,6 +133,12 @@
         zram0 = { };
       };
     };
+    geoclue2 = {
+      enable = true;
+      whitelistedAgents = [
+        "sm.puri.Phosh"
+      ];
+    };
   };
 
   systemd = {
