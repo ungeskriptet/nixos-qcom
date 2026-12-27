@@ -79,7 +79,7 @@
     plymouth = {
       enable = true;
       extraConfig = ''
-        DeviceScale=1
+        DeviceScale=3
         # Let power button act like escape
         XkbExtraEscButton=0x1008ff2a
       '';
