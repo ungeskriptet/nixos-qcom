@@ -139,6 +139,7 @@
         "sm.puri.Phosh"
       ];
     };
+    cellbroadcastd.enable = true;
   };
 
   systemd = {
