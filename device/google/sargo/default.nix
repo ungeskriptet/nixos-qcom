@@ -153,7 +153,10 @@
   };
 
   hardware = {
-    sensor.iio.enable = true;
+    sensor.iio = {
+      enable = true;
+      package = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.iio-sensor-proxy;
+    };
     alsa.ucm.package = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.alsa-ucm-conf-sdm670;
   };
 }

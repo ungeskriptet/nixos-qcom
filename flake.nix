@@ -33,6 +33,7 @@
         clampazzo = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/clampazzo { };
         hexagonrpc = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/qcom/hexagonrpc.nix { };
         bootmac = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/bootmac { };
+        iio-sensor-proxy = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/iio-sensor-proxy { };
         alsa-ucm-conf-sdm670 =
           nixpkgs.legacyPackages.${system}.callPackage ./pkgs/qcom/sdm670/alsa-ucm-conf
             { };
