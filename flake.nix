@@ -9,7 +9,7 @@
   };
 
   inputs = {
-    nixpkgs.url = "github:ungeskriptet/nixpkgs/phosh-pkgs";
+    nixpkgs.url = "github:ungeskriptet/nixpkgs/phosh-pkgs-testing";
   };
 
   outputs =
@@ -34,6 +34,7 @@
         hexagonrpc = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/qcom/hexagonrpc.nix { };
         bootmac = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/bootmac { };
         iio-sensor-proxy = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/iio-sensor-proxy { };
+        bitwardenpwa = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/bitwardenpwa { };
         alsa-ucm-conf-sdm670 =
           nixpkgs.legacyPackages.${system}.callPackage ./pkgs/qcom/sdm670/alsa-ucm-conf
             { };

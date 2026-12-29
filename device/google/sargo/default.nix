@@ -27,6 +27,13 @@
         set -g mouse on
       '';
     };
+    firefox = {
+      enable = true;
+      package = pkgs.firefox-mobile;
+      # Use policies from mobile-config-firefox
+      policies = lib.mkForce { };
+      nativeMessagingHosts.packages = [ pkgs.firefoxpwa ];
+    };
   };
 
   environment.systemPackages = with pkgs; [
@@ -34,7 +41,6 @@
     passes
     alsa-utils
     fastfetch
-    firefox-mobile
     fractal
     gnome-console
     gnome-maps
@@ -73,6 +79,8 @@
     d-spy
     phosh-file-selector
     immich-cli
+    firefoxpwa
+    inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.bitwardenpwa
   ];
 
   boot = {
