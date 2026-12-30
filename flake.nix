@@ -35,6 +35,10 @@
         bootmac = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/bootmac { };
         iio-sensor-proxy = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/iio-sensor-proxy { };
         bitwardenpwa = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/bitwardenpwa { };
+        modemmanager = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/modemmanager {
+          libqmi-prev = nixpkgs.legacyPackages.${system}.libqmi;
+        };
+        libqmi = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/libqmi { };
         alsa-ucm-conf-sdm670 =
           nixpkgs.legacyPackages.${system}.callPackage ./pkgs/qcom/sdm670/alsa-ucm-conf
             { };
