@@ -161,6 +161,12 @@
     };
   };
 
+  networking = {
+    modemmanager = {
+      package = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.modemmanager;
+    };
+  };
+
   hardware = {
     sensor.iio = {
       enable = true;
