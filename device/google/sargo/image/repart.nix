@@ -21,9 +21,13 @@ in
     repart = {
       enable = true;
       partitions = {
-        "10-root" = {
+        "10-nixos" = {
           Type = "root";
           Label = "NIXOS_ROOT";
+        };
+        "20-nura" = {
+          Type = "root";
+          Label = "NURA_ROOT";
         };
       };
     };
@@ -52,11 +56,11 @@ in
           Type = "esp";
           Format = "vfat";
           Label = "ESP";
-          SizeMinBytes = "512M";
-          SizeMaxBytes = "512M";
+          SizeMinBytes = "1G";
+          SizeMaxBytes = "1G";
         };
       };
-      "20-root" = {
+      "20-nixos" = {
         storePaths = [ toplevel ];
         contents = {
           "/nix-path-registration".source = "${closureInfo}/registration";
@@ -66,6 +70,14 @@ in
           Format = "ext4";
           Minimize = "guess";
           Label = "NIXOS_ROOT";
+        };
+      };
+      "30-nura" = {
+        repartConfig = {
+          Type = "root";
+          Format = "ext4";
+          Minimize = "guess";
+          Label = "NURA_ROOT";
         };
       };
     };
